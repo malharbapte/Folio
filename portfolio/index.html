@@ -62,7 +62,7 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .intro .cue span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(8px)}}
 
-.shop{background:var(--ink)}
+.shop{background:var(--accent)}
 .shop-art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .plate{position:absolute;left:2.5vw;top:25vh;max-width:16vw;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:8px 12px;box-shadow:4px 4px 0 var(--ink);font-family:var(--font-display);transform:rotate(-2deg)}
 .plate span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--accent)}
@@ -89,17 +89,25 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .outro .addr{margin-top:16px;font-size:15px;color:#d6c8b4}
 .outro .wipnote{margin-top:30px;font-size:14px;color:#d6c8b4;max-width:52ch}
 
-/* walker */
-#walker{position:fixed;z-index:20;left:13vw;bottom:2.2vh;width:clamp(56px,7.5vh,92px);pointer-events:none}
-#walker svg{display:block;width:100%;height:auto;overflow:visible}
-#walker .limb{stroke:var(--ink);stroke-width:5;stroke-linecap:round;fill:none;transform-box:fill-box;transform-origin:50% 0}
+/* walker: sized from the door so a person is about as tall as the door minus a hand */
+#walker{position:fixed;z-index:20;left:13vw;bottom:var(--person-foot,3vh);height:var(--person-h,38vh);aspect-ratio:100/210;pointer-events:none}
+#walker svg{display:block;width:100%;height:100%;overflow:visible}
+#walker .limb{transform-box:fill-box;transform-origin:50% 0}
+#walker .back{filter:brightness(.78)}
+#walker .p-skin{fill:#e0a97a}
+#walker .p-shirt{fill:var(--orange)}
+#walker .p-apron,#walker .p-hat{fill:var(--paper)}
+#walker .p-pants{fill:var(--blue)}
+#walker .p-shoe,#walker .p-ink{fill:var(--ink)}
+#walker .p-smile{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
 #walker.walking .leg-a{animation:swing .5s ease-in-out infinite alternate}
 #walker.walking .leg-b{animation:swing .5s ease-in-out infinite alternate-reverse}
-#walker.walking .arm-a{animation:swing .5s ease-in-out infinite alternate-reverse}
-#walker.walking .arm-b{animation:swing .5s ease-in-out infinite alternate}
+#walker.walking .arm-a{animation:swing-arm .5s ease-in-out infinite alternate-reverse}
+#walker.walking .arm-b{animation:swing-arm .5s ease-in-out infinite alternate}
 #walker.walking svg{animation:bob .25s ease-in-out infinite alternate}
-@keyframes swing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
-@keyframes bob{to{transform:translateY(-3px)}}
+@keyframes swing{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@keyframes swing-arm{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes bob{to{transform:translateY(-1.2%)}}
 
 /* dots */
 #dots{position:fixed;z-index:30;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--ink);border-radius:999px;padding:8px 14px}
@@ -112,7 +120,7 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .cover{display:grid;place-items:center;aspect-ratio:4/3;padding:16px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
 .cover img{display:block;width:100%;height:100%;object-fit:contain}
 .cover.type{background:var(--accent);color:#fff;padding:22px;place-items:end start}
-.cover.type span{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.05;text-wrap:balance}
+.cover.type span{overflow-wrap:break-word;max-width:100%;font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.05;text-wrap:balance}
 .cover.soon{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--accent) 12%,var(--paper)) 0 12px,var(--paper) 12px 24px);color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:6px}
 .chip{border-radius:999px;border:1.5px solid var(--ink);padding:2px 10px;font-size:12px;font-weight:700}
@@ -583,15 +591,19 @@ html[data-view="list"] body{overflow:auto}
   </div>
 
   <div id="walker" aria-hidden="true">
-    <svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg">
-      <g class="limb leg-b"><path d="M30 72 L30 112"/></g>
-      <g class="limb arm-b"><path d="M30 40 L30 70"/></g>
-      <path d="M30 34 L30 74" stroke="#1a1510" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="30" cy="20" r="14" fill="#fbf4e6" stroke="#1a1510" stroke-width="5"/>
-      <path d="M17 14 Q30 -6 43 14 Z" fill="#fbf4e6" stroke="#1a1510" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="18" y="10" width="24" height="6" fill="#fbf4e6"/>
-      <g class="limb leg-a"><path d="M30 72 L30 112"/></g>
-      <g class="limb arm-a"><path d="M30 40 L30 70"/></g>
+    <svg viewBox="0 0 100 210" xmlns="http://www.w3.org/2000/svg">
+      <g class="back">
+        <g class="limb leg-b"><rect class="p-pants" x="45" y="112" width="17" height="78" rx="8"/><rect class="p-shoe" x="42" y="184" width="30" height="15" rx="7"/></g>
+        <g class="limb arm-b"><rect class="p-shirt" x="44" y="62" width="14" height="54" rx="7"/><circle class="p-skin" cx="51" cy="120" r="7"/></g>
+      </g>
+      <rect class="p-shirt" x="28" y="58" width="44" height="64" rx="18"/>
+      <rect class="p-apron" x="33" y="84" width="34" height="38" rx="8"/>
+      <circle class="p-skin" cx="50" cy="34" r="22"/>
+      <circle class="p-ink" cx="58" cy="35" r="2.6"/>
+      <path class="p-smile" d="M53 44 q5 4 10 0"/>
+      <g class="p-hat"><circle cx="38" cy="12" r="11"/><circle cx="50" cy="7" r="12"/><circle cx="62" cy="12" r="11"/><rect x="36" y="14" width="28" height="14" rx="3"/></g>
+      <g class="limb leg-a"><rect class="p-pants" x="38" y="112" width="17" height="78" rx="8"/><rect class="p-shoe" x="35" y="184" width="30" height="15" rx="7"/></g>
+      <g class="limb arm-a"><rect class="p-shirt" x="43" y="62" width="14" height="54" rx="7"/><circle class="p-skin" cx="50" cy="120" r="7"/></g>
     </svg>
   </div>
 
@@ -624,7 +636,7 @@ var viewBtn=$('#viewBtn');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var view='walk',cur=0,idle=null,ticking=false,opener=null,openB=0,openP=0;
 
-function nb(s){return s.replace(/ ([^ ]+)$/,' $1')}
+function nb(s){var m=s.match(/(\S+) (\S+)$/);return(m&&m[1].length+m[2].length<=16)?s.replace(/ ([^ ]+)$/,'\u00a0$1'):s}
 
 function caseHTML(p,b){
   var status={case:'Case study',wip:'In progress',soon:'Coming soon'}[p.status];
@@ -699,6 +711,8 @@ function layout(){
     place($('.hit-door',shop),$('[data-door]',shop),base);
     place($('.hit-board',shop),$('[data-board]',shop),base);
   });
+  var door=$('#shop-1 [data-door]').getBoundingClientRect().height;
+  if(door){walker.style.setProperty('--person-h',Math.round(door*0.85)+'px');walker.style.setProperty('--person-foot',Math.round(door*0.05)+'px');}
   sync();
 }
 
