@@ -92,7 +92,7 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 #stage[hidden]{display:none}
 #world{position:absolute;top:0;left:0;height:100%;width:600vw;display:flex;will-change:transform}
 .screen{flex:0 0 100vw;width:100vw;height:100%;position:relative;overflow:hidden}
-.ground{position:absolute;left:0;right:0;bottom:0;height:8.5vh;background:var(--pavement)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:var(--ground-h,8.5vh);background:var(--pavement)}
 
 .intro{background:var(--orange);color:var(--ink);display:grid;align-content:center;padding:0 8vw 9vh 30vw}
 .intro h1{font-size:var(--fs-hero);letter-spacing:-.02em}
@@ -109,11 +109,12 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .plate strong{display:block;font-size:var(--fs-lead);font-weight:800;line-height:var(--lh-tight);text-wrap:balance}
 .hit{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;display:block}
 .hit-board .board-text{position:absolute;inset:0;display:flex;flex-direction:column;gap:.35em;padding:.7em .6em;color:var(--ink);font-size:var(--fs-board);line-height:var(--lh-tight)5;text-align:left;overflow:hidden;font-family:var(--font-display);outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,background .2s}
-.hit-board .board-text b{font-weight:800;letter-spacing:.14em;border-bottom:1.5px solid var(--ink);padding-bottom:.35em}
-.hit-board .board-text i{font-style:normal;font-weight:600}
+.hit-board .board-text b{font-weight:800;font-size:1.6em;letter-spacing:.14em;border-bottom:2px solid var(--ink);padding-bottom:.3em}
+.hit-board .board-text i{font-style:normal;font-weight:600;font-size:1.15em}
 .hit-board:hover .board-text,.hit-board:focus-visible .board-text{background:var(--veil);outline-color:var(--ink)}
 .hit-door .knock{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);opacity:0;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r-pill);padding:var(--s-1) var(--s-3);font-weight:700;font-size:var(--fs-s);white-space:nowrap;transition:opacity .2s,transform .2s;pointer-events:none}
-.hit-door:hover .knock,.hit-door:focus-visible .knock{opacity:1;transform:translateX(-50%) translateY(0)}
+.hit-door:hover .knock,.hit-door:focus-visible .knock,html:not([data-seen]) #shop-1 .knock{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (hover:none){.hit-door .knock{opacity:1;transform:translateX(-50%) translateY(0)}}
 .door-art{transform-box:fill-box;transform-origin:100% 50%;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
 .shop.open .door-art{transform:scaleX(.2)}
 .sign{font-family:var(--font-display);font-weight:800}
@@ -135,8 +136,8 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 #walker .limb{transform-box:fill-box;transform-origin:50% 0}
 #walker .back{filter:brightness(.78)}
 #walker .p-skin{fill:var(--skin)}
-#walker .p-shirt{fill:var(--orange)}
-#walker .p-apron,#walker .p-hat{fill:var(--paper)}
+#walker .p-shirt,#walker .p-hat{fill:var(--paper)}
+#walker .p-apron{fill:var(--orange)}
 #walker .p-pants{fill:var(--blue)}
 #walker .p-shoe,#walker .p-ink{fill:var(--ink)}
 #walker .p-smile{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
@@ -535,8 +536,8 @@ html[data-view="list"] body{overflow:auto}
   </g>
       </svg>
       <div class="plate" aria-hidden="true"><span>01</span><strong>Service Design</strong></div>
-      <button class="hit hit-board" type="button" aria-label="Read the Service Design menu"><span class="board-text" aria-hidden="true"><b>MENU</b><i>Collab-Hub</i><i>Vend-a-Hand</i></span></button>
-      <button class="hit hit-door" type="button" aria-label="Step inside Service Design"><span class="knock" aria-hidden="true">Step inside</span></button>
+      <button class="hit hit-board" type="button" tabindex="-1" aria-hidden="true"><span class="board-text" aria-hidden="true"><b>MENU</b><i>2 dishes</i></span></button>
+      <button class="hit hit-door" type="button" aria-label="Step inside Service Design: 2 projects"><span class="knock" aria-hidden="true">Step inside</span></button>
     </section>
     <section class="screen shop" id="shop-2" data-idx="2" aria-label="Systems Thinking" style="--accent:var(--teal)">
 <svg class="shop-art" viewBox="0 102 1366 738" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -560,8 +561,8 @@ html[data-view="list"] body{overflow:auto}
 <g><rect x="1150" y="720" width="70" height="80" fill="#6b3a1a"/><ellipse cx="1185" cy="700" rx="40" ry="26" fill="#2e7d4f"/><ellipse cx="1160" cy="672" rx="22" ry="34" fill="#3a9a60"/><ellipse cx="1212" cy="676" rx="20" ry="32" fill="#2e7d4f"/></g>
 </svg>
       <div class="plate" aria-hidden="true"><span>02</span><strong>Systems Thinking</strong></div>
-      <button class="hit hit-board" type="button" aria-label="Read the Systems Thinking menu"><span class="board-text" aria-hidden="true"><b>MENU</b><i>Proteinopolis</i><i>Carp in Victorian Waterways</i><i>Urban Wetlands</i></span></button>
-      <button class="hit hit-door" type="button" aria-label="Step inside Systems Thinking"><span class="knock" aria-hidden="true">Step inside</span></button>
+      <button class="hit hit-board" type="button" tabindex="-1" aria-hidden="true"><span class="board-text" aria-hidden="true"><b>MENU</b><i>3 dishes</i></span></button>
+      <button class="hit hit-door" type="button" aria-label="Step inside Systems Thinking: 3 projects"><span class="knock" aria-hidden="true">Step inside</span></button>
     </section>
     <section class="screen shop" id="shop-3" data-idx="3" aria-label="UI/UX" style="--accent:var(--blue)">
 <svg class="shop-art" viewBox="0 102 1366 738" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -585,8 +586,8 @@ html[data-view="list"] body{overflow:auto}
 <g><rect x="1150" y="720" width="70" height="80" fill="#6b3a1a"/><ellipse cx="1185" cy="700" rx="40" ry="26" fill="#2e7d4f"/><ellipse cx="1160" cy="672" rx="22" ry="34" fill="#3a9a60"/><ellipse cx="1212" cy="676" rx="20" ry="32" fill="#2e7d4f"/></g>
 </svg>
       <div class="plate" aria-hidden="true"><span>03</span><strong>UI/UX</strong></div>
-      <button class="hit hit-board" type="button" aria-label="Read the UI/UX menu"><span class="board-text" aria-hidden="true"><b>MENU</b><i>Wonderland RV website redesign</i><i>This portfolio</i></span></button>
-      <button class="hit hit-door" type="button" aria-label="Step inside UI/UX"><span class="knock" aria-hidden="true">Step inside</span></button>
+      <button class="hit hit-board" type="button" tabindex="-1" aria-hidden="true"><span class="board-text" aria-hidden="true"><b>MENU</b><i>2 dishes</i></span></button>
+      <button class="hit hit-door" type="button" aria-label="Step inside UI/UX: 2 projects"><span class="knock" aria-hidden="true">Step inside</span></button>
     </section>
     <section class="screen shop" id="shop-4" data-idx="4" aria-label="Brand and Multimedia" style="--accent:var(--plum)">
 <svg class="shop-art" viewBox="0 102 1366 738" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -610,8 +611,8 @@ html[data-view="list"] body{overflow:auto}
 <g><rect x="1150" y="720" width="70" height="80" fill="#6b3a1a"/><ellipse cx="1185" cy="700" rx="40" ry="26" fill="#2e7d4f"/><ellipse cx="1160" cy="672" rx="22" ry="34" fill="#3a9a60"/><ellipse cx="1212" cy="676" rx="20" ry="32" fill="#2e7d4f"/></g>
 </svg>
       <div class="plate" aria-hidden="true"><span>04</span><strong>Brand and Multimedia</strong></div>
-      <button class="hit hit-board" type="button" aria-label="Read the Brand and Multimedia menu"><span class="board-text" aria-hidden="true"><b>MENU</b><i>Wonderland RV brand and social</i><i>Perception FM</i><i>Freelance illustration</i><i>Poster and 45-second short</i></span></button>
-      <button class="hit hit-door" type="button" aria-label="Step inside Brand and Multimedia"><span class="knock" aria-hidden="true">Step inside</span></button>
+      <button class="hit hit-board" type="button" tabindex="-1" aria-hidden="true"><span class="board-text" aria-hidden="true"><b>MENU</b><i>4 dishes</i></span></button>
+      <button class="hit hit-door" type="button" aria-label="Step inside Brand and Multimedia: 4 projects"><span class="knock" aria-hidden="true">Step inside</span></button>
     </section>
 
 
@@ -751,6 +752,8 @@ function layout(){
     place($('.hit-door',shop),$('[data-door]',shop),base);
     place($('.hit-board',shop),$('[data-board]',shop),base);
   });
+  var sc=Math.max(window.innerWidth/1366,window.innerHeight/738);
+  root.style.setProperty('--ground-h',Math.max(0,Math.round(69*sc-(738*sc-window.innerHeight)/2))+'px');
   var door=$('#shop-1 [data-door]').getBoundingClientRect().height;
   if(door){walker.style.setProperty('--person-h',Math.round(door*0.85)+'px');walker.style.setProperty('--person-foot',Math.round(door*0.05)+'px');}
   sync();
@@ -811,7 +814,7 @@ function renderPanel(){
 }
 function setInert(on){[stage,$('#bar'),list].forEach(function(e){if(on)e.setAttribute('inert','');else e.removeAttribute('inert')})}
 function openPanel(bi,pi,from){
-  opener=from||document.activeElement;openB=bi;openP=pi;renderPanel();
+  root.dataset.seen='1';opener=from||document.activeElement;openB=bi;openP=pi;renderPanel();
   panel.hidden=false;backdrop.hidden=false;setInert(true);$('#closeBtn').focus();
 }
 function closePanel(){
