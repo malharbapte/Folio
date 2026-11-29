@@ -754,8 +754,8 @@ function sync(){
   var zr=Math.min(1,Math.max(0,(window.scrollY-4*vh)/vh)),ez=zr*zr*(3-2*zr);
   var H=personH||vh*0.38;
   /* last screen: zoom to a portrait above the waist, turn to the viewer */
-  /* rule of thirds: start centred on the right third line, finish with his eyes on the left/top third intersection */
-  var sF=Math.min(0.697*vh/(0.435*H),0.30*vw/(0.26*H));
+  /* rule of thirds: start centred on the right third line, finish centred on the left third line, his whole head and raised hand inside the lower two thirds (top third stays empty) */
+  var sF=Math.min(0.697*vh/(0.61*H),0.30*vw/(0.26*H));
   var l0=vw*2/3-0.25*H,left=l0+(vw*0.13-l0)*e;
   if(zr>0)left=vw*0.13+(vw/3-0.25*H-vw*0.13)*ez;
   walker.style.left=left+'px';
