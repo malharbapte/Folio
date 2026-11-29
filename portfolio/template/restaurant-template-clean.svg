@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 738" width="1366" height="738">
 <title>Restaurant template</title>
 <g id="Wall"><rect width="1366" height="738" fill="#d9d4ca"/></g>
-<g id="Pavement"><rect y="669" width="1366" height="69" fill="#b3b3b3"/></g>
+<g id="Skirting"><rect y="669" width="1366" height="69" fill="#b3b3b3"/></g>
 <g id="Sign"></g>
 <g id="Windows"></g>
 <g id="Details"></g>

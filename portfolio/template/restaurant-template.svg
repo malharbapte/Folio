@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 738" width="1366" height="738">
 <title>Restaurant template with guides</title>
 <g id="Wall"><rect width="1366" height="738" fill="#d9d4ca"/></g>
-<g id="Pavement"><rect y="669" width="1366" height="69" fill="#b3b3b3"/></g>
+<g id="Skirting"><rect y="669" width="1366" height="69" fill="#b3b3b3"/></g>
 <g id="Sign"></g>
 <g id="Windows"></g>
 <g id="Details"></g>
@@ -25,9 +25,10 @@
 <rect x="805" y="367" width="122" height="172" fill="none" stroke="#d6204a" stroke-width="3" stroke-dasharray="none"/><text x="805" y="563" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#d6204a">MENU BOARD: LOCKED</text>
 <text x="805" y="581" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#d6204a">keep this area blank</text>
 <text x="805" y="599" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#d6204a">(x 810-923, y 371-535)</text>
-<rect x="0" y="669" width="1366" height="69" fill="none" stroke="#d6204a" stroke-width="3"/>
-<text x="1060" y="705" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#d6204a">PAVEMENT: LOCKED #b3b3b3, 69 high</text>
-<!-- chef at door scale: 85 percent of the door, feet just above the pavement edge -->
-<g id="_chef-scale" opacity=".55"><rect x="1130" y="417" width="64" height="299" rx="30" fill="#1b8a4b"/><text x="1040" y="408" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1b8a4b">CHEF WALKS IN FRONT (to scale)</text></g>
+<rect x="0" y="669" width="1366" height="69" fill="none" stroke="#2457d6" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="140" y="697" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#2457d6">SKIRTING BOARD: free (optional)</text>
+<text x="140" y="715" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#2457d6">the base of the building wall, not the street</text>
+<!-- person at door scale: 85 percent of the door, feet on the bottom edge of the screen -->
+<g id="_chef-scale" opacity=".55"><rect x="1130" y="439" width="64" height="299" rx="30" fill="#1b8a4b"/><text x="1092" y="430" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1b8a4b">PERSON, to scale</text></g>
 </g>
 </svg>
