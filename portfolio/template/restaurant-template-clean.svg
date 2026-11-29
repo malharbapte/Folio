@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 738" width="1366" height="738">
+<title>Restaurant template</title>
+<g id="Wall"><rect width="1366" height="738" fill="#d9d4ca"/></g>
+<g id="Pavement"><rect y="669" width="1366" height="69" fill="#b3b3b3"/></g>
+<g id="Sign"></g>
+<g id="Windows"></g>
+<g id="Details"></g>
+<g id="Door"><polygon points="630.71 381.95 770.96 381.95 771.32 732 638.09 733.78 630.71 381.95" fill="#5a2608"/><polygon points="655.09 406.24 751.82 405.26 749.96 578.44 658.49 580.35 655.09 406.24" fill="#914919"/><polygon points="658.9 607.4 749.2 605.44 749.96 703.74 658.98 704.72 658.9 607.4" fill="#914919"/><circle cx="640" cy="538" r="6" fill="#d8d8d8"/></g>
+<g id="menuboard"><polygon id="Menuboard" points="809.66 371.26 921.55 371.26 922.53 535.18 809.74 535.18 809.66 371.26" fill="#cccccc"/></g>
+<g id="Props"></g>
+</svg>
