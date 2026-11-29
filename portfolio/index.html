@@ -20,6 +20,7 @@
   --teal:#1d6b70;
   --blue:#26407a;
   --plum:#7a2d4f;
+  --col:1120px;
   --font-display:'Montserrat',system-ui,sans-serif;
   --font-body:'Century Gothic','Nunito',system-ui,sans-serif;
   color-scheme:light;
@@ -37,7 +38,8 @@ button{font:inherit;color:inherit}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* top bar */
-#bar{position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+#bar{position:fixed;z-index:30;top:0;left:0;right:0;padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-inline:max(16px,calc((100vw - var(--col)) / 2))}
 #bar>*{pointer-events:auto}
 .mark{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 16px 8px 12px;font-family:var(--font-display);font-weight:800;font-size:14px;white-space:nowrap}
 .mark i{width:10px;height:10px;border-radius:50%;background:var(--orange);flex:none}
@@ -106,13 +108,13 @@ button{font:inherit;color:inherit}
 #dots output{font-size:13px;font-weight:700;color:var(--paper);margin-left:8px;min-width:9ch}
 
 /* case studies */
-.case{display:grid;gap:14px;color:var(--ink)}
-.cover{display:grid;place-items:center;padding:18px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
-.cover img{display:block;max-width:100%;max-height:300px;width:auto;height:auto;border-radius:6px;box-shadow:0 6px 18px #1a151044}
-.cover.type{min-height:180px;background:var(--accent);color:#fff;padding:22px;place-items:end start}
+.case{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;color:var(--ink);min-width:0}
+.cover{display:grid;place-items:center;aspect-ratio:4/3;padding:16px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+.cover img{display:block;width:100%;height:100%;object-fit:contain}
+.cover.type{background:var(--accent);color:#fff;padding:22px;place-items:end start}
 .cover.type span{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.05;text-wrap:balance}
 .cover.soon{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--accent) 12%,var(--paper)) 0 12px,var(--paper) 12px 24px);color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:6px}
 .chip{border-radius:999px;border:1.5px solid var(--ink);padding:2px 10px;font-size:12px;font-weight:700}
 .chip.status{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip.status.soon{background:transparent;color:var(--ink);border-color:var(--ink);border-style:dashed}
@@ -146,16 +148,16 @@ button{font:inherit;color:inherit}
 /* list view */
 #list{background:var(--paper);color:var(--ink);min-height:100vh;padding:84px 16px 64px}
 #list[hidden]{display:none}
-.lv-wrap{max-width:1120px;margin:0 auto;display:grid;gap:56px}
+.lv-wrap{max-width:var(--col);margin:0 auto;display:grid;gap:56px}
 .lv-head h1{font-size:clamp(40px,7vw,88px);letter-spacing:-.02em}
 .lv-head p{max-width:52ch;margin-top:16px;font-size:18px}
 .lv-head .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
 .lv-head .contact a{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;text-decoration:none}
 .lv-head .contact a:hover{background:var(--ink);color:var(--paper)}
-.lv-b{border-top:6px solid var(--accent);padding-top:20px;display:grid;gap:22px}
+.lv-b{scroll-margin-top:84px;border-top:6px solid var(--accent);padding-top:20px;display:grid;gap:22px}
 .lv-b h2{font-size:clamp(28px,4vw,44px)}
 .lv-b>p{max-width:56ch;color:var(--muted)}
-.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:36px 28px}
+.lv-grid{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:36px 28px}
 .lv-foot{font-size:15px;color:var(--muted)}
 html[data-view="list"] #bar .mark{background:var(--ink)}
 html[data-view="list"] body{overflow:auto}
@@ -169,7 +171,7 @@ html[data-view="list"] body{overflow:auto}
 <body>
 <header id="bar">
   <div class="mark"><i></i>Malhar&nbsp;Bapte<small>Work in progress</small></div>
-  <button id="viewBtn" type="button" aria-pressed="false">Skip the walk</button>
+  <button id="viewBtn" type="button">Skip the walk</button>
 </header>
 
 <div id="stage" aria-label="Interactive street portfolio">
@@ -177,7 +179,7 @@ html[data-view="list"] body{overflow:auto}
     <section class="screen intro" id="s0" data-idx="0" aria-label="Introduction">
       <h1>Malhar Bapte</h1>
       <p class="role">Communication designer in Melbourne</p>
-      <p class="line">I love food, so my work sits in a street of restaurants. Walk down it, read each menu and step inside.</p>
+      <p class="line">I love food, so my work sits in a street of restaurants. Walk down it, read each menu and step&nbsp;inside.</p>
       <p class="cue"><span aria-hidden="true">&rarr;</span>Scroll to start walking</p>
       <div class="ground"></div>
     </section>
@@ -567,7 +569,7 @@ html[data-view="list"] body{overflow:auto}
 
     <section class="screen outro" id="s5" data-idx="5" aria-label="Contact">
       <h2>Let&rsquo;s work together.</h2>
-      <p>Open to part-time and contract work in graphic design, UI/UX, branding and illustration, in Melbourne or remote.</p>
+      <p>Open to part-time and contract work in graphic design, UI/UX, branding and illustration, in Melbourne or&nbsp;remote.</p>
       <ul>
         <li><a href="mailto:malharbapte777.mb@gmail.com">Email me</a></li>
         <li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li>
@@ -575,7 +577,7 @@ html[data-view="list"] body{overflow:auto}
         <li><a href="../index.html">Wonderland RV case study</a></li>
       </ul>
       <p class="addr">malharbapte777.mb@gmail.com</p>
-      <p class="wipnote">This street is a work in progress. New case studies land here first, and Behance is kept alongside it for now.</p>
+      <p class="wipnote">This street is a work in progress. New case studies land here first, and Behance is kept alongside it for&nbsp;now.</p>
       <div class="ground"></div>
     </section>
   </div>
@@ -632,26 +634,26 @@ function caseHTML(p,b){
   else{cover='<div class="cover type"><span>'+nb(p.title)+'</span></div>';}
   var h='<article class="case" style="--accent:'+b.accent+'">'+cover;
   h+='<div class="chips"><span class="chip status'+(p.status==='soon'?' soon':'')+'">'+status+'</span>'+p.tags.map(function(t){return '<span class="chip">'+t+'</span>'}).join('')+'</div>';
-  h+='<h3>'+nb(p.title)+'</h3><p class="ctx">'+p.ctx+'</p><p class="lede">'+nb(p.summary)+'</p>';
+  h+='<h3>'+nb(p.title)+'</h3><p class="ctx">'+nb(p.ctx)+'</p><p class="lede">'+nb(p.summary)+'</p>';
   if(p.role||p.did||p.team){
     h+='<dl>';
     if(p.role)h+='<div><dt>My role</dt><dd>'+nb(p.role)+'</dd></div>';
-    if(p.did)h+='<div><dt>What I did</dt><dd><ul>'+p.did.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul></dd></div>';
+    if(p.did)h+='<div><dt>What I did</dt><dd><ul>'+p.did.map(function(d){return '<li>'+nb(d)+'</li>'}).join('')+'</ul></dd></div>';
     if(p.team)h+='<div><dt>Team</dt><dd>'+nb(p.team)+'</dd></div>';
     h+='</dl>';
   }
-  if(p.note)h+='<p class="note">'+p.note+'</p>';
+  if(p.note)h+='<p class="note">'+nb(p.note)+'</p>';
   if(p.links)h+='<p class="links">'+p.links.map(function(l){return '<a href="'+l.href+'">'+l.label+'</a>'}).join('')+'</p>';
   return h+'</article>';
 }
 
 /* list view */
 function buildList(){
-  var h='<div class="lv-wrap"><div class="lv-head"><h1>Malhar Bapte</h1><p>Communication designer in Melbourne, open to part-time and contract work in graphic design, UI/UX, branding and illustration. This page is a work in progress, and it holds the same projects as the street.</p><ul class="contact"><li><a href="mailto:malharbapte777.mb@gmail.com">malharbapte777.mb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/malharbapte23" rel="noopener">Behance</a></li><li><a href="../index.html">Wonderland RV case study</a></li></ul></div>';
+  var h='<div class="lv-wrap"><div class="lv-head"><h1>Malhar Bapte</h1><p>Communication designer in Melbourne, open to part-time and contract work in graphic design, UI/UX, branding and illustration. This page is a work in progress, and it holds the same projects as the&nbsp;street.</p><ul class="contact"><li><a href="mailto:malharbapte777.mb@gmail.com">malharbapte777.mb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/malharbapte23" rel="noopener">Behance</a></li><li><a href="../index.html">Wonderland RV case study</a></li></ul></div>';
   B.forEach(function(b){
-    h+='<section class="lv-b" style="--accent:'+b.accent+'" aria-labelledby="lv'+b.n+'"><h2 id="lv'+b.n+'">'+b.title+'</h2><p>'+b.blurb+'</p><div class="lv-grid">'+b.projects.map(function(p){return caseHTML(p,b)}).join('')+'</div></section>';
+    h+='<section class="lv-b" data-n="'+b.n+'" style="--accent:'+b.accent+'" aria-labelledby="lv'+b.n+'"><h2 id="lv'+b.n+'">'+b.title+'</h2><p>'+nb(b.blurb)+'</p><div class="lv-grid">'+b.projects.map(function(p){return caseHTML(p,b)}).join('')+'</div></section>';
   });
-  h+='<p class="lv-foot">New case studies are added here first. Behance stays alongside for now.</p></div>';
+  h+='<p class="lv-foot">New case studies are added here first. Behance stays alongside for&nbsp;now.</p></div>';
   list.innerHTML=h;
 }
 
@@ -700,14 +702,30 @@ function layout(){
   sync();
 }
 
+function listIndex(){
+  var idx=0;
+  Array.prototype.forEach.call(list.querySelectorAll('.lv-b'),function(s){if(s.getBoundingClientRect().top<window.innerHeight*0.5)idx=+s.dataset.n});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-40)idx=5;
+  return idx;
+}
 function setView(v){
+  var from=view,keep=cur;
+  if(from==='list')keep=listIndex();
   view=v;root.dataset.view=v;
   var walk=v==='walk';
   stage.hidden=!walk;list.hidden=walk;
   viewBtn.textContent=walk?'Skip the walk':'Walk the street';
-  viewBtn.setAttribute('aria-pressed',String(!walk));
-  if(walk){document.body.style.height=(window.innerHeight*6)+'px';layout();}
-  else{document.body.style.height='auto';window.scrollTo(0,0);}
+  if(walk){
+    document.body.style.height=(window.innerHeight*6)+'px';
+    window.scrollTo(0,from==='list'?keep*window.innerHeight:0);
+    layout();
+  }else{
+    document.body.style.height='auto';
+    var sec=(keep>=1&&keep<=4)?$('#lv'+keep):null;
+    if(from==='walk'&&keep===5)window.scrollTo(0,document.documentElement.scrollHeight);
+    else if(sec)sec.closest('.lv-b').scrollIntoView();
+    else window.scrollTo(0,0);
+  }
 }
 viewBtn.addEventListener('click',function(){setView(view==='walk'?'list':'walk')});
 
@@ -727,7 +745,7 @@ B.forEach(function(b){
 function renderPanel(){
   var b=B[openB];
   panel.style.setProperty('--accent',b.accent);
-  $('#panelTitle').textContent=b.title;$('#panelBlurb').textContent=b.blurb;
+  $('#panelTitle').textContent=b.title;$('#panelBlurb').textContent=nb(b.blurb);
   tabs.innerHTML='';
   b.projects.forEach(function(p,i){
     var t=document.createElement('button');t.type='button';t.textContent=p.title;
