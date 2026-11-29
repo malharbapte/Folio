@@ -120,7 +120,7 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .sign{font-family:var(--font-display);font-weight:800}
 .sign-small{font-family:var(--font-display);font-weight:600;letter-spacing:.12em}
 
-.outro{background:var(--ink);color:var(--paper);display:grid;align-content:center;padding:0 8vw 0 42vw}
+.outro{background:var(--ink);color:var(--paper);display:grid;align-content:center;padding:0 6vw 0 66.667vw}
 .outro .outro h2{font-size:var(--fs-display);color:var(--orange);letter-spacing:-.02em}
 .outro p{max-width:40ch;font-size:var(--fs-lead);margin-top:var(--s-4)}
 .outro ul{list-style:none;padding:0;margin:var(--s-5) 0 0;display:flex;flex-wrap:wrap;gap:var(--s-3)}
@@ -754,13 +754,14 @@ function sync(){
   var zr=Math.min(1,Math.max(0,(window.scrollY-4*vh)/vh)),ez=zr*zr*(3-2*zr);
   var H=personH||vh*0.38;
   /* last screen: zoom to a portrait above the waist, turn to the viewer */
-  var sF=Math.min(0.72*vh/(0.61*H),0.40*vw/(0.5*H));
-  var left=vw*(0.64-0.51*e);
-  if(zr>0)left=vw*0.13+(vw*0.21-0.25*H-vw*0.13)*ez;
+  /* rule of thirds: start centred on the right third line, finish with his eyes on the left/top third intersection */
+  var sF=Math.min(0.697*vh/(0.435*H),0.30*vw/(0.26*H));
+  var l0=vw*2/3-0.25*H,left=l0+(vw*0.13-l0)*e;
+  if(zr>0)left=vw*0.13+(vw/3-0.25*H-vw*0.13)*ez;
   walker.style.left=left+'px';
   var zoom=1+(sF-1)*ez;
   root.style.setProperty('--grow',((1+0.55*(1-e))*zoom).toFixed(3));
-  root.style.setProperty('--lift',(zoom*0.39*H*ez).toFixed(1)+'px');
+  root.style.setProperty('--lift',((zoom*0.39*H+0.03*vh)*ez).toFixed(1)+'px');
   var side=$('#walker .side'),front=$('#walker .front'),turn=zr>=0.5?1:0;
   side.style.opacity=1-turn;front.style.opacity=turn;walker.classList.toggle('hello',turn===1);
   var dy=window.scrollY-lastY;lastY=window.scrollY;
