@@ -92,9 +92,8 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 #stage[hidden]{display:none}
 #world{position:absolute;top:0;left:0;height:100%;width:600vw;display:flex;will-change:transform}
 .screen{flex:0 0 100vw;width:100vw;height:100%;position:relative;overflow:hidden}
-.ground{position:absolute;left:0;right:0;bottom:0;height:var(--ground-h,8.5vh);background:var(--pavement)}
 
-.intro{background:var(--orange);color:var(--ink);display:grid;align-content:center;padding:0 8vw 9vh 30vw}
+.intro{background:var(--orange);color:var(--ink);display:grid;align-content:center;padding:0 8vw 0 8vw}
 .intro h1{font-size:var(--fs-hero);letter-spacing:-.02em}
 .intro .role{font-family:var(--font-display);font-weight:600;font-size:var(--fs-sub);margin-top:var(--s-3)}
 .intro .line{max-width:34ch;font-size:var(--fs-lead);margin-top:var(--s-5)}
@@ -120,9 +119,8 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .sign{font-family:var(--font-display);font-weight:800}
 .sign-small{font-family:var(--font-display);font-weight:600;letter-spacing:.12em}
 
-.outro{background:var(--ink);color:var(--paper);display:grid;align-content:center;padding:0 8vw 9vh 30vw}
-.outro .ground{background:var(--ink-2)}
-.outro h2{font-size:var(--fs-display);color:var(--orange);letter-spacing:-.02em}
+.outro{background:var(--ink);color:var(--paper);display:grid;align-content:center;padding:0 8vw 0 30vw}
+.outro .outro h2{font-size:var(--fs-display);color:var(--orange);letter-spacing:-.02em}
 .outro p{max-width:40ch;font-size:var(--fs-lead);margin-top:var(--s-4)}
 .outro ul{list-style:none;padding:0;margin:var(--s-5) 0 0;display:flex;flex-wrap:wrap;gap:var(--s-3)}
 .outro li a{display:inline-block;border:2px solid var(--orange);border-radius:var(--r-pill);padding:var(--s-3) var(--s-4);font-weight:700;text-decoration:none}
@@ -131,7 +129,7 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .outro .wipnote{margin-top:var(--s-5);font-size:var(--fs-s);color:var(--paper-dim);max-width:52ch}
 
 /* walker: sized from the door so a person is about as tall as the door minus a hand */
-#walker{position:fixed;z-index:20;left:13vw;bottom:var(--person-foot,3vh);height:var(--person-h,38vh);aspect-ratio:100/210;pointer-events:none}
+#walker{position:fixed;z-index:20;left:78vw;bottom:0;height:var(--person-h,38vh);aspect-ratio:100/200;pointer-events:none;transform:scaleX(var(--face,-1));transition:transform .25s ease}
 #walker svg{display:block;width:100%;height:100%;overflow:visible}
 #walker .limb{transform-box:fill-box;transform-origin:50% 0}
 #walker .back{filter:brightness(.78)}
@@ -230,7 +228,6 @@ html[data-view="list"] body{overflow:auto}
       <p class="role">Communication designer in Melbourne</p>
       <p class="line">I love food, so my work sits in a street of restaurants. Walk down it, read each menu and step&nbsp;inside.</p>
       <p class="cue"><span aria-hidden="true">&rarr;</span>Scroll to start walking</p>
-      <div class="ground"></div>
     </section>
 
     <section class="screen shop" id="shop-1" data-idx="1" aria-label="Service Design" style="--accent:var(--red)">
@@ -623,16 +620,14 @@ html[data-view="list"] body{overflow:auto}
         <li><a href="mailto:malharbapte777.mb@gmail.com">Email me</a></li>
         <li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li>
         <li><a href="https://www.behance.net/malharbapte23" rel="noopener">Behance</a></li>
-        <li><a href="../index.html">Wonderland RV case study</a></li>
       </ul>
       <p class="addr">malharbapte777.mb@gmail.com</p>
       <p class="wipnote">This street is a work in progress. New case studies land here first, and Behance is kept alongside it for&nbsp;now.</p>
-      <div class="ground"></div>
     </section>
   </div>
 
   <div id="walker" aria-hidden="true">
-    <svg viewBox="0 0 100 210" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
       <g class="back">
         <g class="limb leg-b"><rect class="p-pants" x="45" y="112" width="17" height="78" rx="8"/><rect class="p-shoe" x="42" y="184" width="30" height="15" rx="7"/></g>
         <g class="limb arm-b"><rect class="p-shirt" x="44" y="62" width="14" height="54" rx="7"/><circle class="p-skin" cx="51" cy="120" r="7"/></g>
@@ -702,7 +697,7 @@ function caseHTML(p,b){
 
 /* list view */
 function buildList(){
-  var h='<div class="lv-wrap"><div class="lv-head"><h1>Malhar Bapte</h1><p>Communication designer in Melbourne, open to part-time and contract work in graphic design, UI/UX, branding and illustration. This page is a work in progress, and it holds the same projects as the&nbsp;street.</p><ul class="contact"><li><a href="mailto:malharbapte777.mb@gmail.com">malharbapte777.mb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/malharbapte23" rel="noopener">Behance</a></li><li><a href="../index.html">Wonderland RV case study</a></li></ul></div>';
+  var h='<div class="lv-wrap"><div class="lv-head"><h1>Malhar Bapte</h1><p>Communication designer in Melbourne, open to part-time and contract work in graphic design, UI/UX, branding and illustration. This page is a work in progress, and it holds the same projects as the&nbsp;street.</p><ul class="contact"><li><a href="mailto:malharbapte777.mb@gmail.com">malharbapte777.mb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/malharbapte23" rel="noopener">Behance</a></li></ul></div>';
   B.forEach(function(b){
     h+='<section class="lv-b" data-n="'+b.n+'" style="--accent:'+b.accent+'" aria-labelledby="lv'+b.n+'"><h2 id="lv'+b.n+'">'+b.title+'</h2><p>'+nb(b.blurb)+'</p><div class="lv-grid">'+b.projects.map(function(p){return caseHTML(p,b)}).join('')+'</div></section>';
   });
@@ -731,6 +726,9 @@ function sync(){
     Array.prototype.forEach.call(dots.querySelectorAll('button'),function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
     out.textContent=NAMES[i];
   }
+  var t=Math.min(1,Math.max(0,window.scrollY/vh)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  walker.style.left=(78-65*e)+'vw';
+  root.style.setProperty('--face',t<0.98?'-1':'1');
   walker.classList.add('walking');
   clearTimeout(idle);idle=setTimeout(function(){walker.classList.remove('walking')},140);
 }
@@ -752,10 +750,8 @@ function layout(){
     place($('.hit-door',shop),$('[data-door]',shop),base);
     place($('.hit-board',shop),$('[data-board]',shop),base);
   });
-  var sc=Math.max(window.innerWidth/1366,window.innerHeight/738);
-  root.style.setProperty('--ground-h',Math.max(0,Math.round(69*sc-(738*sc-window.innerHeight)/2))+'px');
   var door=$('#shop-1 [data-door]').getBoundingClientRect().height;
-  if(door){walker.style.setProperty('--person-h',Math.round(door*0.85)+'px');walker.style.setProperty('--person-foot',Math.round(door*0.05)+'px');}
+  if(door){walker.style.setProperty('--person-h',Math.round(door*0.85)+'px');}
   sync();
 }
 
