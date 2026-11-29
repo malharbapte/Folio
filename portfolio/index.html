@@ -135,6 +135,12 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 #walker .front{opacity:0}
 #walker .side,#walker .front{transition:opacity .1s linear}
 #walker .p-smile{stroke-linecap:round}
+#walker .raise,#walker .wobble{transform-origin:74px 68px}
+#walker .raise{transition:transform .4s cubic-bezier(.3,1.4,.5,1) .15s}
+#walker.hello .raise{transform:rotate(-172deg)}
+#walker.hello .wobble{animation:wave .6s ease-in-out .5s infinite alternate}
+@keyframes wave{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@media (prefers-reduced-motion:reduce){#walker.hello .wobble{animation:none}}
 #walker .limb{transform-box:fill-box;transform-origin:50% 0}
 #walker .back{filter:brightness(.78)}
 #walker .p-skin{fill:var(--skin)}
@@ -650,8 +656,8 @@ html[data-view="list"] body{overflow:auto}
     </g>
       <g class="front">
         <g class="p-legs"><rect class="p-pants" x="38" y="112" width="11" height="78" rx="5"/><rect class="p-pants" x="51" y="112" width="11" height="78" rx="5"/><rect class="p-shoe" x="33" y="184" width="19" height="15" rx="7"/><rect class="p-shoe" x="48" y="184" width="19" height="15" rx="7"/></g>
-        <rect class="p-shirt" x="20" y="62" width="12" height="54" rx="6"/><rect class="p-shirt" x="68" y="62" width="12" height="54" rx="6"/>
-        <circle class="p-skin" cx="26" cy="120" r="7"/><circle class="p-skin" cx="74" cy="120" r="7"/>
+        <rect class="p-shirt" x="20" y="62" width="12" height="54" rx="6"/><g class="raise"><g class="wobble"><rect class="p-shirt" x="68" y="62" width="12" height="54" rx="6"/><circle class="p-skin" cx="74" cy="120" r="7"/></g></g>
+        <circle class="p-skin" cx="26" cy="120" r="7"/>
         <rect class="p-shirt" x="28" y="58" width="44" height="64" rx="18"/>
         <circle class="p-skin" cx="50" cy="34" r="22"/>
         <path class="p-hair" d="M27 32 Q24 6 50 6 Q76 6 73 32 Q64 17 50 17 Q36 17 27 32 Z"/>
@@ -756,7 +762,7 @@ function sync(){
   root.style.setProperty('--grow',((1+0.55*(1-e))*zoom).toFixed(3));
   root.style.setProperty('--lift',(zoom*0.39*H*ez).toFixed(1)+'px');
   var side=$('#walker .side'),front=$('#walker .front'),turn=zr>=0.5?1:0;
-  side.style.opacity=1-turn;front.style.opacity=turn;
+  side.style.opacity=1-turn;front.style.opacity=turn;walker.classList.toggle('hello',turn===1);
   var dy=window.scrollY-lastY;lastY=window.scrollY;
   if(dy<0&&zr<0.5)root.style.setProperty('--face','-1');else if(dy>0||zr>=0.5)root.style.setProperty('--face','1');
   walker.classList.add('walking');
