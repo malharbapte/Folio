@@ -736,7 +736,7 @@ NAMES.forEach(function(n,i){
 });
 var out=document.createElement('output');out.className='visually-hidden';out.setAttribute('aria-live','polite');dots.appendChild(out);
 
-function goTo(i){window.scrollTo({top:i*window.innerHeight,behavior:reduce?'auto':'smooth'})}
+function goTo(i){window.scrollTo({top:(i===5?6:i)*window.innerHeight,behavior:reduce?'auto':'smooth'})}
 
 function sync(){
   ticking=false;
@@ -751,22 +751,24 @@ function sync(){
     out.textContent=NAMES[i];
   }
   var t=Math.min(1,Math.max(0,window.scrollY/vh)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  var zr=Math.min(1,Math.max(0,(window.scrollY-4*vh)/vh)),ez=zr*zr*(3-2*zr);
+  /* the portrait scene has its own scroll room after the last screen has fully arrived: grow (0 to .6), turn (.6), wave (.8) */
+  var zr=Math.min(1,Math.max(0,(window.scrollY-5*vh)/vh)),gz=Math.min(1,zr/0.6),ez=gz*gz*(3-2*gz);
   var H=personH||vh*0.38;
   /* last screen: zoom to a portrait above the waist, turn to the viewer */
   /* rule of thirds: start centred on the right third line, finish centred on the left third line, his whole head and raised hand inside the lower two thirds (top third stays empty) */
-  var sF=Math.min(0.697*vh/(0.61*H),0.30*vw/(0.26*H));
+  var SIZE=0.5; /* 0 = smallest (top third empty), 1 = largest (eyes on the top-left intersection) */
+  var sS=Math.min(0.697*vh/(0.61*H),0.30*vw/(0.26*H)),sB=Math.min(0.697*vh/(0.435*H),0.30*vw/(0.26*H)),sF=sS+SIZE*(sB-sS);
   var l0=vw*2/3-0.25*H,left=l0+(vw*0.13-l0)*e;
   if(zr>0)left=vw*0.13+(vw/3-0.25*H-vw*0.13)*ez;
   walker.style.left=left+'px';
   var zoom=1+(sF-1)*ez;
   root.style.setProperty('--grow',((1+0.55*(1-e))*zoom).toFixed(3));
   root.style.setProperty('--lift',((zoom*0.39*H+0.03*vh)*ez).toFixed(1)+'px');
-  var side=$('#walker .side'),front=$('#walker .front'),turn=zr>=0.5?1:0;
-  side.style.opacity=1-turn;front.style.opacity=turn;walker.classList.toggle('hello',turn===1);
+  var side=$('#walker .side'),front=$('#walker .front'),turn=zr>=0.6?1:0;
+  side.style.opacity=1-turn;front.style.opacity=turn;walker.classList.toggle('hello',zr>=0.8);
   var dy=window.scrollY-lastY;lastY=window.scrollY;
-  if(dy<0&&zr<0.5)root.style.setProperty('--face','-1');else if(dy>0||zr>=0.5)root.style.setProperty('--face','1');
-  walker.classList.add('walking');
+  if(dy<0&&zr<0.3)root.style.setProperty('--face','-1');else if(dy>0||zr>=0.3)root.style.setProperty('--face','1');
+  walker.classList.toggle('walking',zr<=0);
   clearTimeout(idle);idle=setTimeout(function(){walker.classList.remove('walking');root.style.setProperty('--face','1')},180);
 }
 function onScroll(){if(view!=='walk')return;if(!ticking){ticking=true;requestAnimationFrame(sync)}}
@@ -782,7 +784,7 @@ function place(el,target,base){
 var personH=0;
 function layout(){
   if(view!=='walk')return;
-  document.body.style.height=(window.innerHeight*6)+'px';
+  document.body.style.height=(window.innerHeight*7)+'px';
   B.forEach(function(b){
     var shop=$('#shop-'+b.n);var base=shop.getBoundingClientRect();
     place($('.hit-door',shop),$('[data-door]',shop),base);
@@ -807,7 +809,7 @@ function setView(v){
   stage.hidden=!walk;list.hidden=walk;
   viewBtn.textContent=walk?'Skip the walk':'Walk the street';
   if(walk){
-    document.body.style.height=(window.innerHeight*6)+'px';
+    document.body.style.height=(window.innerHeight*7)+'px';
     window.scrollTo(0,from==='list'?keep*window.innerHeight:0);
     layout();
   }else{
