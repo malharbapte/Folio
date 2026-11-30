@@ -751,8 +751,8 @@ function sync(){
     out.textContent=NAMES[i];
   }
   var t=Math.min(1,Math.max(0,window.scrollY/vh)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  /* the portrait scene has its own scroll room after the last screen has fully arrived: grow (0 to .6), turn (.6), wave (.8) */
-  var zr=Math.min(1,Math.max(0,(window.scrollY-5*vh)/vh)),gz=Math.min(1,zr/0.6),ez=gz*gz*(3-2*gz);
+  /* portrait scene: he starts growing as the last screen is half in (4.5 screens), is full size at 5.5, turns at 5.6 and waves from 5.8 (the page has one extra screen of scroll for this) */
+  var zr=Math.min(1,Math.max(0,(window.scrollY-5*vh)/vh)),gz=Math.min(1,Math.max(0,(window.scrollY-4.5*vh)/vh)),ez=gz*gz*(3-2*gz);
   var H=personH||vh*0.38;
   /* last screen: zoom to a portrait above the waist, turn to the viewer */
   /* rule of thirds: start centred on the right third line, finish centred on the left third line, his whole head and raised hand inside the lower two thirds (top third stays empty) */
