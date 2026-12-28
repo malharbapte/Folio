@@ -127,6 +127,7 @@ html[data-view="list"] #bar{pointer-events:auto;background:var(--paper);padding-
 .outro li a{display:inline-block;border:2px solid var(--orange);border-radius:var(--r-pill);padding:var(--s-3) var(--s-4);font-weight:700;text-decoration:none}
 .outro li a:hover{background:var(--orange);color:var(--ink)}
 .outro .addr{margin-top:var(--s-4);font-size:var(--fs-s);color:var(--paper-dim)}
+.outro .about{margin:0 0 var(--s-5);font-size:var(--fs-s);color:var(--paper-dim);max-width:44ch}
 .outro .wipnote{margin-top:var(--s-5);font-size:var(--fs-s);color:var(--paper-dim);max-width:52ch}
 
 /* walker: sized from the door so a person is about as tall as the door minus a hand */
@@ -627,6 +628,7 @@ html[data-view="list"] body{overflow:auto}
 
 
     <section class="screen outro" id="s5" data-idx="5" aria-label="Contact">
+      <p class="about">I&rsquo;m a designer at Wonderland RV and Outbound RVs, in the final year of a Master of Design Innovation and Technology at RMIT. I start with the why, the what and the how, then design from there. Outside design: nature, wildlife, travel and&nbsp;food.</p>
       <h2>Let&rsquo;s work together.</h2>
       <p>Open to part-time and contract work in graphic design, UI/UX, branding and illustration, in Melbourne or&nbsp;remote.</p>
       <ul>
@@ -721,7 +723,7 @@ function caseHTML(p,b){
 
 /* list view */
 function buildList(){
-  var h='<div class="lv-wrap"><div class="lv-head"><h1>Malhar Bapte</h1><p>Communication designer in Melbourne, open to part-time and contract work in graphic design, UI/UX, branding and illustration. This page is a work in progress, and it holds the same projects as the&nbsp;street.</p><ul class="contact"><li><a href="mailto:malharbapte777.mb@gmail.com">malharbapte777.mb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/malharbapte23" rel="noopener">Behance</a></li></ul></div>';
+  var h='<div class="lv-wrap"><div class="lv-head"><h1>Malhar Bapte</h1><p>I&#39;m a designer based in Melbourne, in the final year of my Master of Design Innovation and Technology at RMIT, after a Bachelor of Communication Design.</p><p>I work as a designer at Wonderland RV and Outbound RVs. As the only designer in the marketing team, I&#39;ve worked on everything from brand strategy and websites to show banners and social&nbsp;ads.</p><p>I start by understanding the problem: the why, the what and the how. The design follows from there. Outside design, I love nature and wildlife, travelling and&nbsp;food.</p><p>Open to part-time and contract work in UI/UX, branding and graphic design, in Melbourne or&nbsp;remote.</p><ul class="contact"><li><a href="mailto:malharbapte777.mb@gmail.com">malharbapte777.mb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/malhar-bapte-327b6b263" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/malharbapte23" rel="noopener">Behance</a></li></ul></div>';
   B.forEach(function(b){
     h+='<section class="lv-b" data-n="'+b.n+'" style="--accent:'+b.accent+'" aria-labelledby="lv'+b.n+'"><h2 id="lv'+b.n+'">'+b.title+'</h2><p>'+nb(b.blurb)+'</p><div class="lv-grid">'+b.projects.map(function(p){return caseHTML(p,b)}).join('')+'</div></section>';
   });
