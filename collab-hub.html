@@ -113,6 +113,30 @@ body{-webkit-font-smoothing:auto}
 
 /* Project accents: Collab-Hub navy and orange (from its artefacts) */
 :root{--sun:#EA6B2A;--violet:#13257A;--orange:#EA6B2A;--orange-ink:#B8481A}
+
+/* Phone: secondary sections and decision reasoning fold into dropdowns; image rows swipe */
+details.fold>summary{display:none}
+.swipe-hint{display:none}
+@media(max-width:760px){
+  details.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary small{display:block;font-weight:400;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:2px}
+  details.fold>summary::after{content:"+";font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;color:var(--violet)}
+  details.fold[open]>summary::after{content:"\2212"}
+  details.fold[open]>summary{margin-bottom:16px}
+  details.fold .fh{display:none}
+  details.why>summary{border:0;padding:6px 0;font-size:.95rem;color:var(--violet)}
+  details.why>summary::after{font-size:1.2rem}
+  section{padding-block:36px}
+  section.folded{padding-block:0;border-top:0}
+  section.folded+section.folded{margin-top:-1px}
+  .gallery,.ba{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+  .gallery::-webkit-scrollbar,.ba::-webkit-scrollbar{display:none}
+  .gallery>figure,.ba>figure{flex:0 0 84%;scroll-snap-align:center}
+  .ba.stack{display:grid}
+  .ba.stack>figure{flex:none}
+  .swipe-hint{display:block;font-size:.8rem;color:var(--ink-2);margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -170,8 +194,8 @@ body{-webkit-font-smoothing:auto}
     <div class="num">01</div>
     <div class="read">
       <h3>Narrow the audience to the people who need it&nbsp;most</h3>
-      <p>We started with any city dweller looking for spontaneous contact. The research pointed somewhere sharper: loneliness peaks in young adults, far above&nbsp;teenagers.</p>
       <p class="result">We designed for 18 to 25 year olds, through three personas: Arya, who knows she's lonely; Mateo, who's new to the city and doesn't see it yet; and Amari, who has plenty of friends but no deep&nbsp;ones.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>We started with any city dweller looking for spontaneous contact. The research pointed somewhere sharper: loneliness peaks in young adults, far above&nbsp;teenagers.</p></details>
     </div>
   </div>
 
@@ -179,10 +203,10 @@ body{-webkit-font-smoothing:auto}
     <div class="num">02</div>
     <div class="read">
       <h3>Test the place with our own bodies before choosing&nbsp;it</h3>
-      <p>Instead of picking a site from a map, we body stormed six: Bourke St Mall, Flagstaff Gardens, Melbourne Central food court, Federation Square, and the State Library forecourt when quiet and when busy.</p>
-      <p>Four failed. They were built for solitude, events, existing groups or shopping. The library forecourt was different. We watched a crowd gather round a busker, and an empty built-in chessboard with no pieces or&nbsp;instructions.</p>
-      <blockquote>“People are willing to stop and linger, but the invitations to connect are&nbsp;missing.”</blockquote>
       <p class="result">The lawns didn't need a new building. They needed the missing social invitations, which became the core of the&nbsp;service.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>Instead of picking a site from a map, we body stormed six: Bourke St Mall, Flagstaff Gardens, Melbourne Central food court, Federation Square, and the State Library forecourt when quiet and when busy.</p>
+      <p>Four failed. They were built for solitude, events, existing groups or shopping. The library forecourt was different. We watched a crowd gather round a busker, and an empty built-in chessboard with no pieces or&nbsp;instructions.</p>
+      <blockquote>“People are willing to stop and linger, but the invitations to connect are&nbsp;missing.”</blockquote></details>
     </div>
   </div>
   <figure style="margin-bottom:44px"><div class="shot"><img src="img/ch-sites.webp" width="1324" height="653" alt="Six photos from body storming: Bourke St Mall, Flagstaff Gardens, Melbourne Central food court, State Library forecourt quiet and busy, and Federation Square on a Saturday morning" loading="lazy"></div><figcaption>The six sites we tested in&nbsp;person.</figcaption></figure>
@@ -191,36 +215,38 @@ body{-webkit-font-smoothing:auto}
     <div class="num">03</div>
     <div class="read">
       <h3>End every conversation with a bell, so it can start&nbsp;again</h3>
-      <p>Stigma was the biggest barrier we found, so nothing asks anyone to admit they're lonely. Signs say there's no sign-up, cue cards supply the first line, and the welcome sign says just sitting in shared presence is&nbsp;fine.</p>
-      <p>The hard part was making it a service rather than a one-off event. It had to start, end and restart without anyone running the room. A bell every hour solves that. It tells people who've been talking for an hour that it might be time to move to another spot and keep going, or to end the conversation&nbsp;easily.</p>
       <p class="result">A single sound gives every conversation a beginning, an end and a reason to try again with someone&nbsp;new.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>Stigma was the biggest barrier we found, so nothing asks anyone to admit they're lonely. Signs say there's no sign-up, cue cards supply the first line, and the welcome sign says just sitting in shared presence is&nbsp;fine.</p>
+      <p>The hard part was making it a service rather than a one-off event. It had to start, end and restart without anyone running the room. A bell every hour solves that. It tells people who've been talking for an hour that it might be time to move to another spot and keep going, or to end the conversation&nbsp;easily.</p></details>
     </div>
   </div>
+  <span class="swipe-hint">Swipe to compare</span>
   <div class="ba">
     <figure><div class="shot"><img src="img/ch-welcome.webp" width="1600" height="1200" alt="Welcome to the Collab-Hub sign with four steps: put your phone away, grab a conversation cue card, find a comfortable modular seat, start talking or just sit in safe and shared presence" loading="lazy"></div><figcaption>The welcome sign: four steps, and sitting quietly counts as&nbsp;joining&nbsp;in.</figcaption></figure>
     <figure><div class="shot"><img src="img/ch-cards.webp" width="1400" height="1058" alt="Conversation cue cards floating above their box, with questions like What is one thing that surprised you about yourself in the last year?" loading="lazy"></div><figcaption>Conversation cue cards do the awkward first line for&nbsp;you.</figcaption></figure>
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="process">
+<section class="wrap folded" aria-labelledby="process"><details class="fold" open><summary><span><small>Process</small>The whole service on one page</span></summary>
   <div class="read">
-    <div class="label">Process</div>
-    <h2 id="process">The whole service on one&nbsp;page</h2>
+    <div class="label fh">Process</div>
+    <h2 class="fh" id="process">The whole service on one&nbsp;page</h2>
     <p>The blueprint follows a visitor through seven stages, from deciding to seek a conversation to coming back for another. Under each step it shows staff actions, backstage work, partners and the laws that apply, from noise control to&nbsp;privacy. Stakeholder and influence maps decided who to bring in: the library, Melbourne Chess Club, Blender Studios, nearby cafes and youth mental health&nbsp;services.</p>
   </div>
   <figure style="margin-top:20px"><a class="shot" style="display:block" href="img/ch-blueprint.webp" aria-label="Open the service blueprint full size"><img src="img/ch-blueprint.webp" width="2000" height="1414" alt="Collab-Hub service blueprint with seven stages from discovery to re-engagement, and rows for channels, artefacts, touchpoints, front stage, backstage, providers and policies" loading="lazy"></a><figcaption>Condensed service blueprint. Phones stay out of the middle stages; digital only appears before and after. Tap to open full&nbsp;size.</figcaption></figure>
-</section>
+</details></section>
 
-<section class="wrap" aria-labelledby="made">
-  <div class="label">What we made</div>
-  <h2 id="made">Every touchpoint, from first poster to last&nbsp;form</h2>
+<section class="wrap folded" aria-labelledby="made"><details class="fold" open><summary><span><small>What we made</small>Every touchpoint, from first poster to last form</span></summary>
+  <div class="label fh">What we made</div>
+  <h2 class="fh" id="made">Every touchpoint, from first poster to last&nbsp;form</h2>
   <p class="read">Brand guidelines, posters, flags, a code of conduct, a pamphlet on meaningful conversations, and a feedback form that opens from a QR code as people&nbsp;leave.</p>
+  <span class="swipe-hint">Swipe for more</span>
   <div class="gallery">
     <figure><div class="shot"><img src="img/ch-pamphlet.webp" width="1600" height="914" alt="Meaningful Conversation Guide pamphlet, open and closed, with illustrations and the 2 in 5 statistic" loading="lazy"></div></figure>
     <figure><div class="shot"><img src="img/ch-flags.webp" width="1400" height="974" alt="Three Collab-Hub feather flags in orange, blue and white reading Ditch the digital. Find real connection" loading="lazy"></div></figure>
     <figure><div class="shot"><img src="img/ch-feedback.webp" width="1400" height="917" alt="A hand holding a phone showing the Collab-Hub check-out feedback form" loading="lazy"></div></figure>
   </div>
-</section>
+</details></section>
 
 <section class="wrap" aria-labelledby="outcome">
   <div class="two">
@@ -240,5 +266,6 @@ body{-webkit-font-smoothing:auto}
 </main>
 
 <footer><div class="wrap"><span>Malhar Bapte, designer, Melbourne</span><span>RMIT student project with Caleb Rossi and Girish&nbsp;Gondhali.</span></div></footer>
+<script>(function(){var m=matchMedia("(max-width:760px)");function s(){document.querySelectorAll("details.fold").forEach(function(d){d.open=!m.matches})}s();m.addEventListener("change",s)})();</script>
 </body>
 </html>
