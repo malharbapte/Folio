@@ -410,6 +410,31 @@ body>*:not(.nav):not(.dock):not(.thirds):not(script){animation:pgin .5s cubic-be
 @media(max-width:360px){.hero h1{font-size:2.3rem}.pagehead h1{font-size:1.5rem}}
 .band-cloud .pull+p{margin-top:18px}
 
+
+/* Light theme (Dec 2026): white ground for every project page, the same three accents as highlights.
+   Sun Glare is a fill only on white (highlighter, bands, dots), never text. Violet carries small accent text. */
+:root{
+  --ground:#FFFFFF;--raise:#F5F4F0;--raise-2:#ECEAE4;
+  --ink:#201E1F;--ink-2:#5C5856;--rule:#E2DFD9;
+  --on-sun:#201E1F;--orange-ink:#C2461F;
+  color-scheme:light;
+}
+body{-webkit-font-smoothing:auto}
+:focus-visible{outline-color:var(--violet)}
+.hl,.facts b,.stat strong{color:var(--ink);background:linear-gradient(var(--sun),var(--sun)) 0 88%/100% .34em no-repeat;padding:0 .06em;width:max-content;max-width:100%}
+.kicker,.pagehead .part,.k,.decisions .mono,.timeline .mono,.findings .did::before,.panel .line,.moves li.now h3,.nextlink h2 i,
+.parts a:hover .n,.parts a:hover .go,.thumbs a:hover .lab .mono,.thumbs a:focus-visible .lab .mono{color:var(--violet)}
+.k.o{color:var(--orange-ink)}
+.dock .it[data-s="done"] .node{border-color:var(--violet);color:var(--violet)}
+.dock a.arr:hover,.dock a.arr:focus-visible,.thumbs a:hover .im,.thumbs a:focus-visible .im{border-color:var(--violet)}
+.dock a.arr:hover,.dock a.arr:focus-visible{color:var(--violet)}
+.band-cloud{background:var(--raise);color:var(--ink)}
+.band-cloud p{color:var(--ink-2)}
+.tag.old{color:#201E1F}
+.result{border-left-color:var(--violet)}
+.problems li::before{background:var(--orange)}
+.btn.primary{background:var(--sun);color:#201E1F;border:1px solid #201E1F}
+.btn.ghost{border-color:#201E1F}
 </style>
 <script>try{var s=JSON.parse(sessionStorage.getItem('mv')||'null');if(s&&Date.now()-s.t<8000){document.documentElement.style.setProperty('--dir',s.dir);document.documentElement.setAttribute('data-from',s.from)}}catch(e){}</script>
 </head><body><header class="nav"><div class="wrap"><a class="me" href="index.html"><i></i><span>Malhar&nbsp;Bapte</span></a></div></header><nav class="dock" aria-label="Case study pages"><a class="arr" href="brand.html" aria-label="Previous part"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a><a class="it" href="index.html" data-s="done"><span class="node"><svg viewBox="0 0 24 24" width="52%" height="52%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span><span class="lbl">Home</span></a><a class="it" href="brief.html" data-s="done"><span class="node">1</span><span class="lbl">The&nbsp;brief</span></a><a class="it" href="listening.html" data-s="done"><span class="node">2</span><span class="lbl">Listening</span></a><a class="it" href="brand.html" data-s="done"><span class="node">3</span><span class="lbl">Brand</span></a><a class="it" href="website.html" data-s="cur" aria-current="page"><span class="node">4</span><span class="lbl">Website</span></a><a class="it" href="work.html" data-s="next"><span class="node">5</span><span class="lbl">Work</span></a><a class="it" href="reflection.html" data-s="next"><span class="node">6</span><span class="lbl">Reflection</span></a><a class="arr" href="work.html" aria-label="Next part"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></nav><section class="pagehead wrap"><div class="part mono"><b>04</b><span>Translating Strategy into&nbsp;Design</span></div><h1>From Brand Strategy to <mark>Digital&nbsp;Experience</mark></h1><p class="lede">No page was drawn until its reasons were written down and agreed. The brand became a map, a journey and a working&nbsp;prototype.</p></section>
