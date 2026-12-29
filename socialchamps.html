@@ -115,6 +115,30 @@ body{-webkit-font-smoothing:auto}
 :root{--sun:#01AB85;--violet:#004551;--orange:#C42626;--orange-ink:#A41F1F}
 .me i{background:var(--sun)}
 .gallery .shot{aspect-ratio:16/9}
+
+/* Phone: secondary sections and decision reasoning fold into dropdowns; image rows swipe */
+details.fold>summary{display:none}
+.swipe-hint{display:none}
+@media(max-width:760px){
+  details.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary small{display:block;font-weight:400;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:2px}
+  details.fold>summary::after{content:"+";font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;color:var(--violet)}
+  details.fold[open]>summary::after{content:"\2212"}
+  details.fold[open]>summary{margin-bottom:16px}
+  details.fold .fh{display:none}
+  details.why>summary{border:0;padding:6px 0;font-size:.95rem;color:var(--violet)}
+  details.why>summary::after{font-size:1.2rem}
+  section{padding-block:36px}
+  section.folded{padding-block:0;border-top:0}
+  section.folded+section.folded{margin-top:-1px}
+  .gallery,.ba{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+  .gallery::-webkit-scrollbar,.ba::-webkit-scrollbar{display:none}
+  .gallery>figure,.ba>figure{flex:0 0 84%;scroll-snap-align:center}
+  .ba.stack{display:grid}
+  .ba.stack>figure{flex:none}
+  .swipe-hint{display:block;font-size:.8rem;color:var(--ink-2);margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -161,6 +185,7 @@ body{-webkit-font-smoothing:auto}
     <p>In our sessions, the founders put it plainly:</p>
     <blockquote>“Execution and getting the job done is sorted. Visual beauty is what the brand&nbsp;needs.”</blockquote>
   </div>
+  <span class="swipe-hint">Swipe to compare</span>
   <div class="ba">
     <figure><span class="tag old">Before</span><div class="shot"><img src="img/sc-old-work.webp" width="1073" height="640" alt="Old SocialChamps profile slide titled Sample Design Portfolio, with a bright blue banner and two campaign images" loading="lazy"></div></figure>
     <figure><span class="tag new">After</span><div class="shot"><img src="img/sc-new-work.webp" width="1600" height="900" alt="The same Stop Child Marriage campaign presented on the new website, in white space with a teal panel" loading="lazy"></div></figure>
@@ -176,8 +201,8 @@ body{-webkit-font-smoothing:auto}
     <div class="num">01</div>
     <div class="read">
       <h3>Agree the words before touching&nbsp;colour</h3>
-      <p>I spent the first two weeks on research. I ran Q&amp;A sessions with the founders and sales team, and reviewed 14 competitors, from digital agencies to consultancies like BCG and Accenture. Together we set the adjectives every design choice would be tested against: friendly yet stable, nurturing, playful yet&nbsp;serious.</p>
       <p class="result">That gave us a new position, “growth solution experts”, plus a vision, mission, five values and the line “Driven by Data, Inspired by&nbsp;Creativity”.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>I spent the first two weeks on research. I ran Q&amp;A sessions with the founders and sales team, and reviewed 14 competitors, from digital agencies to consultancies like BCG and Accenture. Together we set the adjectives every design choice would be tested against: friendly yet stable, nurturing, playful yet&nbsp;serious.</p></details>
     </div>
   </div>
 
@@ -185,10 +210,11 @@ body{-webkit-font-smoothing:auto}
     <div class="num">02</div>
     <div class="read">
       <h3>Find the colour between two&nbsp;extremes</h3>
-      <p>I built two mood boards with the same shapes, so colour was the only difference. Orange was playful and energetic, and stood out from competitors. Navy was expert and stable. The founders felt each was one end of the spectrum, and they wanted something in&nbsp;between.</p>
       <p class="result">Teal kept the trust of blue with some of orange's energy. It became the palette: 60% white, 25% teal, 5% deep teal, 10%&nbsp;black.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>I built two mood boards with the same shapes, so colour was the only difference. Orange was playful and energetic, and stood out from competitors. Navy was expert and stable. The founders felt each was one end of the spectrum, and they wanted something in&nbsp;between.</p></details>
     </div>
   </div>
+  <span class="swipe-hint">Swipe for more</span>
   <div class="gallery" style="margin-bottom:12px">
     <figure><div class="shot"><img src="img/sc-mood-orange.webp" width="1100" height="619" alt="Orange mood board: playful posters, bold type and round shapes" loading="lazy"></div><figcaption>Orange: playful and&nbsp;energetic.</figcaption></figure>
     <figure><div class="shot"><img src="img/sc-mood-navy.webp" width="1100" height="619" alt="Navy mood board: corporate layouts, square shapes and the line Many have sight, we have vision" loading="lazy"></div><figcaption>Navy: expert and&nbsp;stable.</figcaption></figure>
@@ -200,38 +226,40 @@ body{-webkit-font-smoothing:auto}
     <div class="num">03</div>
     <div class="read">
       <h3>Keep the ant, and let it grow&nbsp;up</h3>
-      <p>The ant mascot dated back to the founders' early inspiration, Mailchimp. A consultancy could have dropped it, but most competitors' logos were just type, so a mascot made SocialChamps memorable. Ants also say teamwork and efficiency. I simplified it from a cartoony gradient into a flat, minimal&nbsp;character.</p>
-      <p>I also turned the ant into a system. Its dashed trail became the brand's graphic pattern, guiding the eye across cards, letterheads and web&nbsp;pages.</p>
       <p class="result">The mascot stayed, but it now reads as a signature, not a&nbsp;cartoon.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>The ant mascot dated back to the founders' early inspiration, Mailchimp. A consultancy could have dropped it, but most competitors' logos were just type, so a mascot made SocialChamps memorable. Ants also say teamwork and efficiency. I simplified it from a cartoony gradient into a flat, minimal&nbsp;character.</p>
+      <p>I also turned the ant into a system. Its dashed trail became the brand's graphic pattern, guiding the eye across cards, letterheads and web&nbsp;pages.</p></details>
     </div>
   </div>
+  <span class="swipe-hint">Swipe to compare</span>
   <div class="ba">
     <figure><div class="shot"><img src="img/sc-mascot.webp" width="1400" height="990" alt="The simplified red ant mascot shown four times on teal and deep teal backgrounds" loading="lazy"></div><figcaption>The redrawn ant on the two&nbsp;teals.</figcaption></figure>
     <figure><div class="shot"><img src="img/sc-card.webp" width="1400" height="1050" alt="SocialChamps business cards with the ant trail dashed line and the tagline Driven by Data, Inspired by Creativity" loading="lazy"></div><figcaption>The ant trail at work on the business&nbsp;card.</figcaption></figure>
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="process">
+<section class="wrap folded" aria-labelledby="process"><details class="fold" open><summary><span><small>Process</small>A fixed timeline, written down</span></summary>
   <div class="two">
     <div>
-      <div class="label">Process</div>
-      <h2 id="process">A fixed timeline, written&nbsp;down</h2>
+      <div class="label fh">Process</div>
+      <h2 class="fh" id="process">A fixed timeline, written&nbsp;down</h2>
       <p>I set the plan at the start and kept to it: two weeks of research, then mood boards, logo colours, mascot, profile deck, website and the brand guide, each with a date and time for changes. The 32-page guide covers story, values, tone of voice, logo use, a custom icon set, type, colour, patterns, the mascot, layout and photography, so the identity would hold after I&nbsp;left.</p>
     </div>
     <figure><div class="shot"><img src="img/sc-new-deck.webp" width="1400" height="787" alt="New profile deck cover: the SocialChamps logo beside the words Growth solution experts" loading="lazy"></div><figcaption>The new profile deck opens on the new&nbsp;position.</figcaption></figure>
   </div>
-</section>
+</details></section>
 
-<section class="wrap" aria-labelledby="web">
-  <div class="label">The website</div>
-  <h2 id="web">Every page, designed and&nbsp;launched</h2>
+<section class="wrap folded" aria-labelledby="web"><details class="fold" open><summary><span><small>The website</small>Every page, designed and launched</span></summary>
+  <div class="label fh">The website</div>
+  <h2 class="fh" id="web">Every page, designed and&nbsp;launched</h2>
   <p class="read">I designed the whole site: home, services, case studies, careers, culture and blog. It went live with the new identity. The developer couldn't build every interaction I designed, but the template and design language are still on the live site&nbsp;today.</p>
+  <span class="swipe-hint">Swipe for more</span>
   <div class="gallery">
     <figure><div class="shot"><img src="img/sc-clients.webp" width="1600" height="900" alt="Homepage section: Startups to Fortune 100 brands, we work with them all, with client logos and industries" loading="lazy"></div></figure>
     <figure><div class="shot"><img src="img/sc-team.webp" width="1600" height="900" alt="Homepage careers section with a team photo and Join our impact-making team in a teal panel" loading="lazy"></div></figure>
     <figure><div class="shot"><img src="img/sc-contact.webp" width="1600" height="900" alt="Contact section titled Drop us a line, with the dashed ant trail running across the page" loading="lazy"></div></figure>
   </div>
-</section>
+</details></section>
 
 <section class="wrap" aria-labelledby="outcome">
   <div class="two">
@@ -253,5 +281,6 @@ body{-webkit-font-smoothing:auto}
 </main>
 
 <footer><div class="wrap"><span>Malhar Bapte, designer, Melbourne</span><span>Freelance project for SocialChamps Media Pvt. Ltd.,&nbsp;2023.</span></div></footer>
+<script>(function(){var m=matchMedia("(max-width:760px)");function s(){document.querySelectorAll("details.fold").forEach(function(d){d.open=!m.matches})}s();m.addEventListener("change",s)})();</script>
 </body>
 </html>

@@ -110,6 +110,30 @@ body{-webkit-font-smoothing:auto}
 
 /* Project accents: Outbound RVs olive, olive deep and orange (from its brand guidelines) */
 :root{--sun:#8B9B4D;--violet:#6B7A32;--orange:#EE964B;--orange-ink:#9C5B1F;--on-sun:#0B0A07;--ink:#0B0A07}
+
+/* Phone: secondary sections and decision reasoning fold into dropdowns; image rows swipe */
+details.fold>summary{display:none}
+.swipe-hint{display:none}
+@media(max-width:760px){
+  details.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary small{display:block;font-weight:400;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:2px}
+  details.fold>summary::after{content:"+";font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;color:var(--violet)}
+  details.fold[open]>summary::after{content:"\2212"}
+  details.fold[open]>summary{margin-bottom:16px}
+  details.fold .fh{display:none}
+  details.why>summary{border:0;padding:6px 0;font-size:.95rem;color:var(--violet)}
+  details.why>summary::after{font-size:1.2rem}
+  section{padding-block:36px}
+  section.folded{padding-block:0;border-top:0}
+  section.folded+section.folded{margin-top:-1px}
+  .gallery,.ba{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+  .gallery::-webkit-scrollbar,.ba::-webkit-scrollbar{display:none}
+  .gallery>figure,.ba>figure{flex:0 0 84%;scroll-snap-align:center}
+  .ba.stack{display:grid}
+  .ba.stack>figure{flex:none}
+  .swipe-hint{display:block;font-size:.8rem;color:var(--ink-2);margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -154,6 +178,7 @@ body{-webkit-font-smoothing:auto}
       <li>There was no brand to design from: no positioning, no tone of voice, a logo borrowed from the&nbsp;parent.</li>
     </ul>
   </div>
+  <span class="swipe-hint">Swipe to compare</span>
   <div class="ba">
     <figure><span class="tag old">Before</span><div class="shot"><img src="img/old-fold.webp" width="800" height="500" alt="The old Outbound homepage, led by a Fast and Easy Finance banner and a caravan search bar" loading="lazy"></div></figure>
     <figure><span class="tag new">After</span><div class="shot"><img src="img/new-fold.webp" width="800" height="500" alt="The new homepage, led by a caravan in the outback and a Drive away button" loading="lazy"></div></figure>
@@ -168,10 +193,10 @@ body{-webkit-font-smoothing:auto}
     <div class="num">01</div>
     <div class="read">
       <h3>Do the brand first, even though it wasn't in the&nbsp;brief</h3>
-      <p>A website takes its look and priorities from the brand behind it. Without one, I'd have been designing on taste alone. I proposed the identity work first, sent the directors 12 written questions, and interviewed the sales team about the questions they answer again and&nbsp;again.</p>
-      <p>The answers split on luxury. One director wanted a luxurious showroom; another said the vans should be the hero, not the decor. Their own words settled it:</p>
-      <blockquote>“Looking luxurious is different from delivering a premium&nbsp;product.”</blockquote>
       <p class="result">That became a monochrome interface where space and photography carry the premium, and the positioning moved from “tough” to&nbsp;“capable”.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>A website takes its look and priorities from the brand behind it. Without one, I'd have been designing on taste alone. I proposed the identity work first, sent the directors 12 written questions, and interviewed the sales team about the questions they answer again and&nbsp;again.</p>
+      <p>The answers split on luxury. One director wanted a luxurious showroom; another said the vans should be the hero, not the decor. Their own words settled it:</p>
+      <blockquote>“Looking luxurious is different from delivering a premium&nbsp;product.”</blockquote></details>
     </div>
   </div>
 
@@ -179,8 +204,8 @@ body{-webkit-font-smoothing:auto}
     <div class="num">02</div>
     <div class="read">
       <h3>Measure the site on leads, not&nbsp;sales</h3>
-      <p>The goal moved twice. “Sell stock caravans” became “get buyers into the showroom”. Then the sales data showed some buyers close on a phone call and never visit. Sales depend on the sales team, so the part design owns, and can be measured on, is&nbsp;leads.</p>
       <p class="result">Every section now earns its place by answering a buyer's question before asking them to get in&nbsp;touch.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>The goal moved twice. “Sell stock caravans” became “get buyers into the showroom”. Then the sales data showed some buyers close on a phone call and never visit. Sales depend on the sales team, so the part design owns, and can be measured on, is&nbsp;leads.</p></details>
     </div>
   </div>
 
@@ -188,8 +213,8 @@ body{-webkit-font-smoothing:auto}
     <div class="num">03</div>
     <div class="read">
       <h3>Show weight, not&nbsp;kilometres</h3>
-      <p>Weight came up unprompted in three answers, and two of the four deal killers the sales team named were weight related. The old listings showed kilometres travelled, which means nothing on a new&nbsp;caravan.</p>
       <p class="result">Every stock card now shows tare, ATM, length and sleeps, so buyers can check their tow vehicle before they&nbsp;call.</p>
+      <details class="fold why" open><summary><span>Why</span></summary><p>Weight came up unprompted in three answers, and two of the four deal killers the sales team named were weight related. The old listings showed kilometres travelled, which means nothing on a new&nbsp;caravan.</p></details>
     </div>
   </div>
   <div class="ba stack">
@@ -198,28 +223,28 @@ body{-webkit-font-smoothing:auto}
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="process">
+<section class="wrap folded" aria-labelledby="process"><details class="fold" open><summary><span><small>Process</small>Mapped before it was drawn</span></summary>
   <div class="two">
     <div>
-      <div class="label">Process</div>
-      <h2 id="process">Mapped before it was&nbsp;drawn</h2>
+      <div class="label fh">Process</div>
+      <h2 class="fh" id="process">Mapped before it was&nbsp;drawn</h2>
       <p>I rebuilt every page of the old site as a flow chart in Miro, then mapped the order inside each page: what a visitor needs first, what comes next, and what can wait. I also mapped the ownership journey as two paths, because a custom build takes 9 to 12 months and a stock van about one. Folding them together would have hidden Outbound's biggest advantage: vans ready&nbsp;now.</p>
     </div>
     <figure><div class="shot"><img src="img/flow-home.webp" width="800" height="500" alt="Miro board with the existing homepage structure beside two proposed flows" loading="lazy"></div><figcaption>Homepage flows in Miro: the old structure, then two&nbsp;proposals.</figcaption></figure>
   </div>
-</section>
+</details></section>
 
-<section class="wrap" aria-labelledby="tradeoffs">
+<section class="wrap folded" aria-labelledby="tradeoffs"><details class="fold" open><summary><span><small>Trade-offs</small>What I cut or changed</span></summary>
   <div class="read">
-    <div class="label">Trade-offs</div>
-    <h2 id="tradeoffs">What I cut or&nbsp;changed</h2>
+    <div class="label fh">Trade-offs</div>
+    <h2 class="fh" id="tradeoffs">What I cut or&nbsp;changed</h2>
     <ul class="problems">
       <li><b>No online checkout.</b> A competitor takes a $2,000 deposit online. I kept the focus on enquiries, because the sales conversation is where Outbound stands&nbsp;out.</li>
       <li><b>Fewer pages, done properly.</b> Twelve hours a week wasn't enough for a whole site. I raised it after the first meeting and we agreed to finish three pages well instead of covering everything&nbsp;badly.</li>
       <li><b>A wider audience.</b> I first designed for buyers aged 30 to 55. The directors also wanted 55 to 70, so type sizes, contrast and motion had to work for older&nbsp;eyes.</li>
     </ul>
   </div>
-</section>
+</details></section>
 
 <section class="wrap" aria-labelledby="outcome">
   <div class="two">
@@ -243,5 +268,6 @@ body{-webkit-font-smoothing:auto}
 </main>
 
 <footer><div class="wrap"><span>Malhar Bapte, designer, Melbourne</span><span>All work shown is property of Wonderland&nbsp;RV.</span></div></footer>
+<script>(function(){var m=matchMedia("(max-width:760px)");function s(){document.querySelectorAll("details.fold").forEach(function(d){d.open=!m.matches})}s();m.addEventListener("change",s)})();</script>
 </body>
 </html>
