@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
 /* Layout concept: a case-study spread on a 12-column grid. A narrow label column hangs left, content sits to its right.
-   Colour follows 60/30/10: Darkest Hour ground, Cloud Dancer type and light bands, then three accents with fixed jobs:
+   Colour follows 60/30/10: white ground, Darkest Hour type, then three accents with fixed jobs:
    Sun Glare = the one thing to look at, Exuberant Orange = what was wrong or is changing, Blue Violet = structure and process. */
 :root{
   --ground:#201E1F;          /* Darkest Hour */
@@ -410,6 +410,31 @@ body>*:not(.nav):not(.dock):not(.thirds):not(script){animation:pgin .5s cubic-be
 @media(max-width:360px){.hero h1{font-size:2.3rem}.pagehead h1{font-size:1.5rem}}
 .band-cloud .pull+p{margin-top:18px}
 
+
+/* Light theme (Dec 2026): white ground for every project page, the same three accents as highlights.
+   Sun Glare is a fill only on white (highlighter, bands, dots), never text. Violet carries small accent text. */
+:root{
+  --ground:#FFFFFF;--raise:#F5F4F0;--raise-2:#ECEAE4;
+  --ink:#201E1F;--ink-2:#5C5856;--rule:#E2DFD9;
+  --on-sun:#201E1F;--orange-ink:#C2461F;
+  color-scheme:light;
+}
+body{-webkit-font-smoothing:auto}
+:focus-visible{outline-color:var(--violet)}
+.hl,.facts b,.stat strong{color:var(--ink);background:linear-gradient(var(--sun),var(--sun)) 0 88%/100% .34em no-repeat;padding:0 .06em;width:max-content;max-width:100%}
+.kicker,.pagehead .part,.k,.decisions .mono,.timeline .mono,.findings .did::before,.panel .line,.moves li.now h3,.nextlink h2 i,
+.parts a:hover .n,.parts a:hover .go,.thumbs a:hover .lab .mono,.thumbs a:focus-visible .lab .mono{color:var(--violet)}
+.k.o{color:var(--orange-ink)}
+.dock .it[data-s="done"] .node{border-color:var(--violet);color:var(--violet)}
+.dock a.arr:hover,.dock a.arr:focus-visible,.thumbs a:hover .im,.thumbs a:focus-visible .im{border-color:var(--violet)}
+.dock a.arr:hover,.dock a.arr:focus-visible{color:var(--violet)}
+.band-cloud{background:var(--raise);color:var(--ink)}
+.band-cloud p{color:var(--ink-2)}
+.tag.old{color:#201E1F}
+.result{border-left-color:var(--violet)}
+.problems li::before{background:var(--orange)}
+.btn.primary{background:var(--sun);color:#201E1F;border:1px solid #201E1F}
+.btn.ghost{border-color:#201E1F}
 </style>
 <script>try{var s=JSON.parse(sessionStorage.getItem('mv')||'null');if(s&&Date.now()-s.t<8000){document.documentElement.style.setProperty('--dir',s.dir);document.documentElement.setAttribute('data-from',s.from)}}catch(e){}</script>
 </head><body><header class="nav"><div class="wrap"><a class="me" href="index.html"><i></i><span>Malhar&nbsp;Bapte</span></a><a href="portfolio/" style="font-family:var(--font-text);font-weight:var(--w-sub);text-decoration:none;white-space:nowrap">Portfolio&nbsp;&rarr;</a></div></header><nav class="dock" aria-label="Case study pages"><span class="arr" aria-disabled="true" aria-hidden="true"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span><a class="it" href="index.html" data-s="cur" aria-current="page"><span class="node"><svg viewBox="0 0 24 24" width="52%" height="52%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span><span class="lbl">Home</span></a><a class="it" href="brief.html" data-s="next"><span class="node">1</span><span class="lbl">The&nbsp;brief</span></a><a class="it" href="listening.html" data-s="next"><span class="node">2</span><span class="lbl">Listening</span></a><a class="it" href="brand.html" data-s="next"><span class="node">3</span><span class="lbl">Brand</span></a><a class="it" href="website.html" data-s="next"><span class="node">4</span><span class="lbl">Website</span></a><a class="it" href="work.html" data-s="next"><span class="node">5</span><span class="lbl">Work</span></a><a class="it" href="reflection.html" data-s="next"><span class="node">6</span><span class="lbl">Reflection</span></a><a class="arr" href="brief.html" aria-label="Next part"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></nav>
@@ -459,8 +484,8 @@ body>*:not(.nav):not(.dock):not(.thirds):not(script){animation:pgin .5s cubic-be
   <div class="side"><span class="mono">Colophon</span><h2>The Portfolio’s Visual&nbsp;Language</h2><p>Applied with the 60/30/10 rule and one job per accent, so the colour always says something. Layout follows the rule of thirds: press G to show the&nbsp;lines.</p></div>
   <div class="main">
     <div class="swatches">
-      <div class="sw" style="background:#201E1F;border:1px solid var(--rule)"><span class="mono dim">Darkest Hour /&nbsp;60%</span><div><b>Ground</b><br><span class="dim">The page itself. Everything else sits on&nbsp;it.</span></div></div>
-      <div class="sw" style="background:#F2F0EB;color:#201E1F"><span class="mono">Cloud Dancer /&nbsp;30%</span><div><b>Type and light&nbsp;bands</b><br><span>Reading text at 14.6 to 1&nbsp;contrast.</span></div></div>
+      <div class="sw" style="background:#FFFFFF;color:#201E1F;border:1px solid var(--rule)"><span class="mono dim">White /&nbsp;60%</span><div><b>Ground</b><br><span class="dim">The page itself, on every project. Everything else sits on&nbsp;it.</span></div></div>
+      <div class="sw" style="background:#201E1F;color:#F2F0EB"><span class="mono">Darkest Hour /&nbsp;30%</span><div><b>Type and quiet&nbsp;bands</b><br><span>Reading text at 16.6 to 1&nbsp;contrast.</span></div></div>
       <div class="sw" style="background:#E1FE52;color:#201E1F"><span class="mono">Sun Glare /&nbsp;accent</span><div><b>Look&nbsp;here</b><br><span>One focal point per view: new, key,&nbsp;active.</span></div></div>
       <div class="sw" style="background:#EB643C;color:#201E1F"><span class="mono">Exuberant Orange /&nbsp;accent</span><div><b>What was&nbsp;wrong</b><br><span>The old, the current, the&nbsp;constraint.</span></div></div>
       <div class="sw" style="background:#665BC0;color:#F2F0EB"><span class="mono">Blue Violet /&nbsp;accent</span><div><b>Structure</b><br><span>Process lines, maps and&nbsp;journeys.</span></div></div>

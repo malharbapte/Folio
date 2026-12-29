@@ -85,6 +85,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gallery .shot{aspect-ratio:3/2}.gallery .shot img{height:100%;object-fit:cover}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+
+/* Light theme (Dec 2026): white ground for every project page, the same three accents as highlights.
+   Sun Glare is a fill only on white (highlighter, bands, dots), never text. Violet carries small accent text. */
+:root{
+  --ground:#FFFFFF;--raise:#F5F4F0;--raise-2:#ECEAE4;
+  --ink:#201E1F;--ink-2:#5C5856;--rule:#E2DFD9;
+  --on-sun:#201E1F;--orange-ink:#C2461F;
+  color-scheme:light;
+}
+body{-webkit-font-smoothing:auto}
+:focus-visible{outline-color:var(--violet)}
+.hl,.facts b,.stat strong{color:var(--ink);background:linear-gradient(var(--sun),var(--sun)) 0 88%/100% .34em no-repeat;padding:0 .06em;width:max-content;max-width:100%}
+.kicker,.pagehead .part,.k,.decisions .mono,.timeline .mono,.findings .did::before,.panel .line,.moves li.now h3,.nextlink h2 i,
+.parts a:hover .n,.parts a:hover .go,.thumbs a:hover .lab .mono,.thumbs a:focus-visible .lab .mono{color:var(--violet)}
+.k.o{color:var(--orange-ink)}
+.dock .it[data-s="done"] .node{border-color:var(--violet);color:var(--violet)}
+.dock a.arr:hover,.dock a.arr:focus-visible,.thumbs a:hover .im,.thumbs a:focus-visible .im{border-color:var(--violet)}
+.dock a.arr:hover,.dock a.arr:focus-visible{color:var(--violet)}
+.band-cloud{background:var(--raise);color:var(--ink)}
+.band-cloud p{color:var(--ink-2)}
+.tag.old{color:#201E1F}
+.result{border-left-color:var(--violet)}
+.problems li::before{background:var(--orange)}
+.btn.primary{background:var(--sun);color:#201E1F;border:1px solid #201E1F}
+.btn.ghost{border-color:#201E1F}
 </style>
 </head>
 <body>
