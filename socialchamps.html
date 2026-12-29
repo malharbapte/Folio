@@ -140,6 +140,17 @@ details.fold>summary{display:none}
   .ba.stack>figure{flex:none}
   .swipe-hint{display:block;font-size:.8rem;color:var(--ink-2);margin-top:6px}
 }
+
+/* Ant trail: a dotted line that walks the reader through every section */
+main{position:relative}
+main>*{position:relative;z-index:1}
+.trail{position:absolute;inset:0;z-index:0!important;pointer-events:none;overflow:visible}
+.trail .base{fill:none;stroke:var(--sun);stroke-opacity:.28;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.1 9}
+.trail .lit{fill:none;stroke:var(--sun);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 9}
+.trail .stop{fill:var(--ground);stroke:var(--sun);stroke-width:2}
+.trail .stop.on{fill:var(--sun)}
+.trail .tip{fill:#C42626}
+@media (max-width:760px){.trail .base,.trail .lit{stroke-width:1.8;stroke-dasharray:.1 7}}
 </style>
 </head>
 <body>
@@ -188,10 +199,10 @@ details.fold>summary{display:none}
   </div>
   <span class="swipe-hint">Swipe to compare</span>
   <div class="ba">
-    <figure><span class="tag old">Before</span><div class="shot"><img src="img/sc-old-work.webp" width="1073" height="640" alt="Old SocialChamps profile slide titled Sample Design Portfolio, with a bright blue banner and two campaign images" loading="lazy"></div></figure>
-    <figure><span class="tag new">After</span><div class="shot"><img src="img/sc-deck-22.webp" width="1170" height="828" alt="The same Stop Child Marriage campaign presented in the new profile deck, on white with teal type" loading="lazy"></div></figure>
+    <figure><span class="tag old">Before</span><div class="shot"><img src="img/sc-old-case.webp" width="1170" height="698" alt="Old profile slide for a top BFSI brand case study: blue banner, coloured label boxes and dense small text" loading="lazy"></div></figure>
+    <figure><span class="tag new">After</span><div class="shot"><img src="img/sc-deck-19.webp" width="1170" height="828" alt="The same BFSI case study in the new profile deck: objective, solution and extension panels in teal and deep teal, with room to breathe" loading="lazy"></div></figure>
   </div>
-  <figcaption>The same campaign, before and after: the work stayed, and the frame around it grew&nbsp;up.</figcaption>
+  <figcaption>The same case study in the old and new profile decks: same facts, now laid out like a consultancy&nbsp;would.</figcaption>
 </section>
 
 <section class="wrap" aria-labelledby="decisions">
@@ -226,15 +237,15 @@ details.fold>summary{display:none}
   <div class="decision">
     <div class="num">03</div>
     <div class="read">
-      <h3>Keep the ant, and let it grow&nbsp;up</h3>
-      <p class="result">The mascot stayed, but it now reads as a signature, not a&nbsp;cartoon.</p>
+      <h3>Keep the ant, and give it a&nbsp;trail</h3>
+      <p class="result">The ant became flat and minimal, and its dotted trail became the pattern that ties every touchpoint&nbsp;together.</p>
       <details class="fold why" open><summary><span>Why</span></summary><p>The ant mascot dated back to the founders' early inspiration, Mailchimp. A consultancy could have dropped it, but most competitors' logos were just type, so a mascot made SocialChamps memorable. Ants also say teamwork and efficiency. I simplified it from a cartoony gradient into a flat, minimal&nbsp;character.</p>
-      <p>I also turned the ant into a system. Its dashed trail became the brand's graphic pattern, guiding the eye across cards, letterheads and web&nbsp;pages.</p></details>
+      <p>The trail was one of the most important decisions. Ants move in trails, and a trail only exists because the whole colony walks it, so it says teamwork too. It also has a job: on cards, letterheads, decks and web pages, the dotted line leads the reader's eye from one piece of content to the next. The dotted line running down this page works the same&nbsp;way.</p></details>
     </div>
   </div>
   <span class="swipe-hint">Swipe to compare</span>
   <div class="ba">
-    <figure><span class="tag old">Before</span><div class="shot"><img src="img/sc-old-ant.webp" width="1400" height="990" alt="The old SocialChamps mascot: two cartoony, shaded red ants in sunglasses on black" loading="lazy"></div><figcaption>The old ant: cartoony, shaded and&nbsp;busy.</figcaption></figure>
+    <figure><span class="tag old">Before</span><div class="shot"><img src="img/sc-old-logo.webp" width="1400" height="990" alt="The old SocialChamps logo: a glossy, gradient-shaded cartoon ant head with a big nose above the wordmark" loading="lazy"></div><figcaption>The old ant: glossy gradients and cartoon&nbsp;details.</figcaption></figure>
     <figure><span class="tag new">After</span><div class="shot"><img src="img/sc-mascot.webp" width="1400" height="990" alt="The simplified flat red ant mascot shown on teal and deep teal backgrounds" loading="lazy"></div><figcaption>The redrawn ant: flat, friendly and easy to&nbsp;reuse.</figcaption></figure>
   </div>
 </section>
@@ -259,7 +270,7 @@ details.fold>summary{display:none}
     <figure><div class="shot"><img src="img/sc-deck-1.webp" width="1170" height="828" alt="Profile deck cover: Growth Consulting Firm, SocialChamps, Driven by Data, Inspired by Creativity" loading="lazy"></div><figcaption>Profile deck: the cover leads with the new&nbsp;position.</figcaption></figure>
     <figure><div class="shot"><img src="img/sc-deck-7.webp" width="1170" height="828" alt="Profile deck timeline slide following the company from 2014 to 2017 along a dashed ant trail" loading="lazy"></div><figcaption>The journey since 2011, told along the ant&nbsp;trail.</figcaption></figure>
     <figure><div class="shot"><img src="img/sc-deck-12.webp" width="1170" height="828" alt="Teal profile deck services slide with a large outlined number and grouped service lists" loading="lazy"></div><figcaption>Services, grouped and numbered on full&nbsp;teal.</figcaption></figure>
-    <figure><div class="shot"><img src="img/sc-deck-19.webp" width="1170" height="828" alt="Profile deck case study slide with objective, approach and outcome panels in teal and deep teal" loading="lazy"></div><figcaption>Case studies as objective, approach and&nbsp;outcome.</figcaption></figure>
+    <figure><div class="shot"><img src="img/sc-deck-10.webp" width="1170" height="828" alt="Profile deck slide reading Growth is the only constant, with a dashed trail leading to the question Is your growth well defined" loading="lazy"></div><figcaption>Bold statements, with the trail leading the&nbsp;eye.</figcaption></figure>
     <figure><div class="shot"><img src="img/sc-letterhead.webp" width="639" height="891" alt="SocialChamps letterhead with the logo, a vertical tagline and a dashed trail down the left edge" loading="lazy"></div><figcaption>Letterhead, with the trail running down the&nbsp;margin.</figcaption></figure>
     <figure><div class="shot"><img src="img/sc-envelope.webp" width="1400" height="991" alt="White SocialChamps envelope on teal with the logo, tagline and contact details" loading="lazy"></div><figcaption>Envelope: same logo, line and&nbsp;trail.</figcaption></figure>
   </div>
@@ -287,5 +298,58 @@ details.fold>summary{display:none}
 
 <footer><div class="wrap"><span>Malhar Bapte, designer, Melbourne</span><span>Freelance project for SocialChamps Media Pvt. Ltd.,&nbsp;2023.</span></div></footer>
 <script>(function(){var m=matchMedia("(max-width:760px)");function s(){document.querySelectorAll("details.fold").forEach(function(d){d.open=!m.matches})}s();m.addEventListener("change",s)})();</script>
+<script>
+(function(){
+  var main=document.querySelector('main'); if(!main) return;
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','trail'); svg.setAttribute('aria-hidden','true');
+  var defs=document.createElementNS(NS,'defs'), mask=document.createElementNS(NS,'mask'); mask.id='trailmask';
+  var mp=document.createElementNS(NS,'path'); mp.setAttribute('fill','none'); mp.setAttribute('stroke','#fff'); mp.setAttribute('stroke-width','10');
+  mask.appendChild(mp); defs.appendChild(mask); svg.appendChild(defs);
+  var base=document.createElementNS(NS,'path'); base.setAttribute('class','base');
+  var lit=document.createElementNS(NS,'path'); lit.setAttribute('class','lit'); lit.setAttribute('mask','url(#trailmask)');
+  svg.appendChild(base); svg.appendChild(lit);
+  var gStops=document.createElementNS(NS,'g'); svg.appendChild(gStops);
+  var tip=document.createElementNS(NS,'circle'); tip.setAttribute('class','tip'); tip.setAttribute('r','5'); svg.appendChild(tip);
+  main.insertBefore(svg,main.firstChild);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, L=0, stops=[];
+  function build(){
+    var mr=main.getBoundingClientRect(), W=main.clientWidth, H=main.scrollHeight;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('width',W); svg.setAttribute('height',H);
+    var secs=[].slice.call(main.querySelectorAll(':scope>header,:scope>section'));
+    var wrap=secs[0].getBoundingClientRect(), narrow=W<760;
+    var gl=narrow?6:Math.max(14,(wrap.left-mr.left)-34), gr=narrow?W-6:Math.min(W-14,(wrap.right-mr.left)+34);
+    if(!narrow && wrap.left-mr.left<40){gl=wrap.left-mr.left-14; gr=wrap.right-mr.left+14}
+    var pts=[], side=1;
+    secs.forEach(function(el,i){
+      var r=el.getBoundingClientRect(), top=r.top-mr.top, bot=r.bottom-mr.top;
+      var lab=el.querySelector('.label,.eyebrow,h1,h2'); var ly=lab?lab.getBoundingClientRect().top-mr.top+8:top+10;
+      var x=side?gl:gr; if(narrow) x=side?-9:-6;
+      pts.push({x:x,y:i?ly:top+8,stop:true}); pts.push({x:x,y:bot-24});
+      side=1-side;
+    });
+    var d='M'+pts[0].x+' '+pts[0].y;
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],m=(b.y-a.y)*.5;
+      d+=' C'+a.x+' '+(a.y+m)+' '+b.x+' '+(b.y-m)+' '+b.x+' '+b.y;}
+    base.setAttribute('d',d); lit.setAttribute('d',d); mp.setAttribute('d',d);
+    L=base.getTotalLength(); mp.style.strokeDasharray=L; 
+    while(gStops.firstChild) gStops.removeChild(gStops.firstChild); stops=[];
+    pts.forEach(function(p){ if(!p.stop) return; var c=document.createElementNS(NS,'circle'); c.setAttribute('class','stop'); c.setAttribute('cx',p.x); c.setAttribute('cy',p.y); c.setAttribute('r',narrow?3.5:5); gStops.appendChild(c); stops.push({el:c,y:p.y}); });
+    update();
+  }
+  function lengthAtY(y){ var lo=0,hi=L; for(var k=0;k<22;k++){var mid=(lo+hi)/2; if(base.getPointAtLength(mid).y<y) lo=mid; else hi=mid;} return lo; }
+  function update(){
+    var mr=main.getBoundingClientRect(), y=reduce?1e9:(innerHeight*.6-mr.top);
+    var l=reduce?L:Math.max(0,Math.min(L,lengthAtY(y)));
+    mp.style.strokeDashoffset=L-l;
+    var pt=base.getPointAtLength(l); tip.setAttribute('cx',pt.x); tip.setAttribute('cy',pt.y); tip.style.opacity=(reduce||l<=0||l>=L)?0:1;
+    stops.forEach(function(s){ s.el.classList.toggle('on', s.y<=pt.y+1); });
+  }
+  var raf=0; addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(function(){raf=0;update()}) },{passive:true});
+  var rt; addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(build,150)});
+  addEventListener('load',build); document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){setTimeout(build,50)})});
+  build();
+})();
+</script>
 </body>
 </html>
